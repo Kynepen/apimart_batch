@@ -1,0 +1,3718 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APIMart 批量出图</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="shortcut icon" type="image/png" href="data:image/png;base64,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">
+<style>
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-soft: #fbfcfe;
+  --surface-tint: #f1fbf8;
+  --line: #e2e8f0;
+  --line-strong: #cfd8e3;
+  --text: #0f172a;
+  --muted: #526173;
+  --faint: #8a97a8;
+  --accent: #3b6fbe;
+  --accent-strong: #244f91;
+  --accent-soft: #eef5ff;
+  --accent-line: #a9c6f2;
+  --danger: #7a8798;
+  --danger-soft: #f3f6fa;
+  --warn: #a36a00;
+  --warn-soft: #fff8e8;
+  --shadow: 0 14px 40px rgba(15, 23, 42, 0.06);
+  --shadow-soft: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: 0;
+}
+
+.app {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+}
+
+.topbar-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+
+.brand::before {
+  content: "A";
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #102a37;
+  color: #effffb;
+  font-weight: 850;
+  letter-spacing: 0;
+  box-shadow: inset 0 -8px 16px rgba(59, 111, 190, 0.28);
+  grid-row: 1 / 3;
+}
+
+.brand h1 {
+  grid-column: 2;
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 780;
+  color: var(--text);
+  font-weight: 400;
+}
+
+.brand p {
+  grid-column: 2;
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.layout {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 18px 20px 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 370px;
+  gap: 18px;
+  align-items: start;
+}
+
+.stack {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.editor-stack {
+  min-width: 0;
+}
+
+.side-stack {
+  position: static;
+}
+
+.results-section {
+  grid-column: 1 / -1;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  box-shadow: var(--shadow);
+}
+
+.panel-head {
+  padding: 16px 18px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.panel-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 780;
+  color: var(--text);
+}
+
+.panel-body {
+  padding: 16px 18px 18px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field label {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.field-row.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.form-stack {
+  display: grid;
+  gap: 14px;
+}
+
+.prompt-workspace {
+  gap: 10px;
+}
+
+.prompt-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.prompt-toolbar .segmented {
+  width: min(460px, 100%);
+}
+
+.prompt-toolbar #addPromptGroupBtn {
+  display: none;
+}
+
+.prompt-toolbar.is-multi #addPromptGroupBtn {
+  display: inline-flex;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  background: var(--surface-soft);
+  color: var(--text);
+  padding: 9px 11px;
+  outline: none;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+input,
+select {
+  min-height: 34px;
+}
+
+textarea {
+  min-height: 170px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+#prompt {
+  min-height: clamp(430px, 58vh, 720px);
+  font-size: 15px;
+  line-height: 1.65;
+  background:
+    linear-gradient(to right, #f8fafc 0, #f8fafc 42px, transparent 42px),
+    var(--surface);
+  padding-left: 56px;
+  box-shadow: inset 42px 0 0 #f8fafc;
+}
+
+.prompt-group > textarea {
+  min-height: 360px;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.reference-panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-soft);
+  padding: 10px;
+}
+
+.reference-panel.active-reference {
+  border-color: rgba(37, 99, 235, 0.36);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+.reference-body {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.92fr) minmax(0, 1.08fr);
+  gap: 9px;
+  align-items: stretch;
+}
+
+.reference-drop {
+  min-height: 96px;
+  display: grid;
+  place-items: center;
+  gap: 5px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--muted);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.reference-drop:hover,
+.reference-drop.drag-over {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.reference-drop-icon {
+  color: var(--accent-strong);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.reference-drop-title {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.reference-drop-sub {
+  color: var(--faint);
+  font-size: 11px;
+}
+
+.reference-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-height: 96px;
+  align-content: start;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.reference-thumb-wrap {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  flex: 0 0 80px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.reference-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #fff;
+}
+
+.reference-remove {
+  position: absolute;
+  right: 3px;
+  top: 3px;
+  width: 19px;
+  height: 19px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 17px;
+  cursor: pointer;
+}
+
+.reference-empty {
+  color: var(--faint);
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  text-align: center;
+  width: 100%;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px rgba(59, 111, 190, 0.12);
+}
+
+.key-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: end;
+}
+
+.toggle {
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 2px;
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle input {
+  width: auto;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-soft);
+}
+
+.segmented button {
+  min-height: 30px;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 680;
+}
+
+.segmented button.active {
+  background: var(--surface);
+  color: var(--accent-strong);
+  box-shadow: var(--shadow-soft);
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tab {
+  min-height: 64px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-soft);
+  color: var(--muted);
+  text-align: left;
+  padding: 12px;
+  cursor: pointer;
+}
+
+.tab strong {
+  display: block;
+  color: inherit;
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+
+.tab span {
+  color: var(--faint);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.tab.active {
+  border-color: var(--accent);
+  background: linear-gradient(180deg, #f7fbff 0%, #eef5ff 100%);
+  color: var(--accent-strong);
+  box-shadow: inset 0 0 0 1px rgba(59, 111, 190, 0.18);
+}
+
+.model-panel,
+.prompt-groups-panel,
+.single-scope-field.is-hidden {
+  display: none;
+}
+
+.model-panel.active,
+.prompt-groups-panel.show {
+  display: grid;
+  gap: 10px;
+}
+
+.prompt-groups-toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+}
+
+.mode-note {
+  color: var(--faint);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.prompt-groups {
+  display: grid;
+  gap: 10px;
+}
+
+.prompt-group {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.prompt-group-head {
+  padding: 9px 11px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.prompt-group-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+
+.prompt-group-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.prompt-group-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.compact-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 560;
+  white-space: nowrap;
+}
+
+.count-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.count-control .count-input {
+  width: 64px;
+  flex: 0 0 auto;
+}
+
+.count-presets {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--surface);
+  flex: 0 0 auto;
+}
+
+.count-presets button {
+  min-width: 31px;
+  min-height: 32px;
+  padding: 0 9px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 520;
+  cursor: pointer;
+}
+
+.count-presets button:last-child {
+  border-right: 0;
+}
+
+.count-presets button:hover {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.count-presets button.is-active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.compact-presets button {
+  min-width: 28px;
+  min-height: 30px;
+  padding: 0 8px;
+}
+
+.prompt-group-grid input,
+.prompt-group-grid select,
+.model-panel input,
+.model-panel select {
+  min-height: 32px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.prompt-group-grid input,
+.prompt-group-grid select {
+  font-size: 13px;
+  font-weight: 400;
+  width: auto;
+}
+
+.prompt-group-grid input[type="number"] {
+  width: 54px;
+}
+
+.prompt-group-grid select[data-field="size"] {
+  width: 120px;
+}
+
+.prompt-group-grid select[data-field="resolution"] {
+  width: 82px;
+}
+
+.model-panel input,
+.model-panel select {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.prompt-group > textarea {
+  border-radius: 0;
+  border-width: 1px 0 0;
+  background: #fff;
+}
+
+.prompt-group .reference-panel {
+  border-width: 1px 0 0;
+  border-radius: 0 0 8px 8px;
+  background: #fbfcfe;
+}
+
+.btn {
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 7px;
+  padding: 0 13px;
+  background: #2f65b8;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 760;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  transition: transform 0.15s, background 0.15s, border-color 0.15s, opacity 0.15s, box-shadow 0.15s;
+}
+
+.btn-primary {
+  min-height: 40px;
+  padding: 0 18px;
+  background: #1f5fd0;
+  border: 1px solid #1b55ba;
+  box-shadow: 0 8px 18px rgba(31, 95, 208, 0.22);
+}
+
+.btn-primary::before {
+  content: "";
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 7px solid currentColor;
+  opacity: 0.95;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #1b55ba;
+  box-shadow: 0 11px 24px rgba(31, 95, 208, 0.28);
+}
+
+.btn-primary:disabled::before {
+  opacity: 0.55;
+}
+
+.btn:hover:not(:disabled) {
+  background: #285aa5;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(47, 101, 184, 0.18);
+}
+
+.btn:disabled {
+  background: #e8edf5;
+  color: #9aa7b8;
+  border-color: #d9e1ec;
+  box-shadow: none;
+  opacity: 1;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  box-shadow: none;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-soft);
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-small {
+  min-height: 30px;
+  padding: 0 9px;
+  font-size: 12px;
+}
+
+.btn-danger {
+  color: #8b5a2b;
+  border-color: #ead7bf;
+  background: #fffaf3;
+}
+
+.btn-danger:hover:not(:disabled) {
+  color: #7a4217;
+  border-color: #dfbd94;
+  background: #fff4e5;
+  box-shadow: 0 4px 12px rgba(122, 66, 23, 0.08);
+}
+
+.cost-box,
+.balance-grid,
+.run-summary {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-soft);
+}
+
+.cost-box {
+  padding: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.cost-box b {
+  color: var(--accent-strong);
+}
+
+.balance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  overflow: hidden;
+}
+
+.balance-pill {
+  padding: 11px;
+  border-right: 1px solid var(--line);
+}
+
+.balance-pill:last-child {
+  border-right: 0;
+}
+
+.balance-pill span {
+  display: block;
+  color: var(--faint);
+  font-size: 11px;
+  margin-bottom: 5px;
+}
+
+.balance-pill b {
+  display: block;
+  color: var(--accent-strong);
+  font-size: 14px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.output-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.result-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.run-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  overflow: hidden;
+  box-shadow: none;
+  min-width: 220px;
+}
+
+.metric {
+  padding: 8px 11px;
+  border-right: 1px solid var(--line);
+}
+
+.metric:last-child {
+  border-right: 0;
+}
+
+.metric span {
+  display: block;
+  font-size: 11px;
+  color: var(--faint);
+  margin-bottom: 5px;
+}
+
+.metric b {
+  display: block;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.metric-value-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 20px;
+}
+
+.metric-query-btn {
+  min-height: 22px;
+  padding: 0 8px;
+  border: 1px solid rgba(37, 99, 235, 0.24);
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.metric-query-btn:hover {
+  border-color: rgba(37, 99, 235, 0.42);
+  background: #e5f0ff;
+}
+
+.metric-query-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.result-download-btn {
+  min-height: 34px;
+  padding: 0 12px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(142px, 1fr));
+  gap: 10px;
+}
+
+.gallery-empty {
+  min-height: 150px;
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--faint);
+  border: 1px dashed var(--line-strong);
+  border-radius: 8px;
+  background: repeating-linear-gradient(135deg, #fbfcfe 0, #fbfcfe 10px, #f8fafc 10px, #f8fafc 20px);
+  font-size: 14px;
+}
+
+.img-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-width: 0;
+  box-shadow: var(--shadow-soft);
+}
+
+.img-wrap {
+  position: relative;
+  aspect-ratio: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--faint);
+  font-size: 12px;
+  text-align: center;
+}
+
+.img-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  cursor: zoom-in;
+  background: #fff;
+}
+
+.img-card.placeholder .img-wrap {
+  background: linear-gradient(110deg, #eef4f7 8%, #fbfcfe 18%, #eef4f7 33%);
+  background-size: 220% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+.img-card.failed .img-wrap {
+  background: var(--danger-soft);
+  color: var(--danger);
+  padding: 16px;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.img-card.timeout .img-wrap {
+  background: var(--warn-soft);
+  color: var(--warn);
+  padding: 16px;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@keyframes shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+.download-btn {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  min-height: 28px;
+  border-radius: 6px;
+  padding: 0 10px;
+  background: rgba(36, 79, 145, 0.94);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.img-wrap:hover .download-btn {
+  opacity: 1;
+}
+
+.img-card.downloaded .download-btn {
+  opacity: 1;
+  background: rgba(100, 108, 104, 0.9);
+}
+
+.img-card.downloaded::after {
+  content: none;
+}
+
+.card-meta {
+  padding: 7px 9px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  background: #fbfcfe;
+  color: var(--muted);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11px;
+}
+
+.card-meta .idx {
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+
+.prompt-meta {
+  padding: 0 9px 8px;
+  background: #fbfcfe;
+  color: var(--faint);
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.task-id {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 10px;
+  opacity: 0.7;
+  word-break: break-all;
+}
+
+.status {
+  display: none;
+  max-height: 300px;
+  overflow: auto;
+  white-space: pre-wrap;
+  border-top: 1px solid var(--line);
+  padding: 14px 18px;
+  background: #0f172a;
+  color: #dbeafe;
+  font: 12px/1.55 ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+.status.show {
+  display: block;
+}
+
+.history-panel {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  padding: 28px;
+  background: rgba(20, 29, 23, 0.52);
+  backdrop-filter: blur(6px);
+  overflow: auto;
+}
+
+.history-panel.show {
+  display: block;
+}
+
+.history-dialog {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.24);
+}
+
+.history-dialog .panel-head {
+  padding: 18px 20px 0;
+}
+
+.history-dialog .panel-body {
+  padding: 18px 20px 20px;
+}
+
+.history-tools {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.history-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.history-stat {
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #fff;
+}
+
+.history-filters,
+.history-bulk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.history-filter-btn.active {
+  border-color: rgba(37, 99, 235, 0.42);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.readme-dialog {
+  width: min(980px, 100%);
+}
+
+.readme-body {
+  display: grid;
+  gap: 16px;
+  max-height: min(76vh, 780px);
+  overflow: auto;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.readme-body section {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 13px 14px;
+  background: var(--surface-soft);
+}
+
+.readme-body h3 {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 780;
+}
+
+.readme-body p {
+  margin: 4px 0;
+}
+
+.readme-body ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.readme-body li {
+  margin: 3px 0;
+}
+
+.readme-body code {
+  padding: 2px 5px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #fff;
+  color: var(--accent-strong);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+}
+
+.history-list {
+  display: grid;
+  gap: 8px;
+  max-height: min(62vh, 680px);
+  overflow: auto;
+  padding-right: 2px;
+}
+
+.history-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 11px;
+  background: var(--surface-soft);
+}
+
+.history-item.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.history-check {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+}
+
+.history-check input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--accent);
+}
+
+.history-title {
+  color: var(--accent-strong);
+  font-size: 12px;
+  font-weight: 750;
+  margin-bottom: 4px;
+}
+
+.history-prompt {
+  color: var(--muted);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.history-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 7px;
+}
+
+.history-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 20px;
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1;
+}
+
+.history-tag.cleanable {
+  border-color: rgba(20, 184, 166, 0.3);
+  background: rgba(20, 184, 166, 0.08);
+  color: #0f766e;
+}
+
+.history-tag.undownloaded {
+  border-color: rgba(245, 158, 11, 0.28);
+  background: rgba(245, 158, 11, 0.08);
+  color: #92400e;
+}
+
+.history-tag.timeout {
+  border-color: rgba(99, 102, 241, 0.26);
+  background: rgba(99, 102, 241, 0.08);
+  color: #4338ca;
+}
+
+.history-tag.failed {
+  border-color: rgba(148, 163, 184, 0.32);
+  background: rgba(148, 163, 184, 0.1);
+  color: #475569;
+}
+
+.history-tag.downloaded {
+  border-color: rgba(37, 99, 235, 0.22);
+  background: rgba(37, 99, 235, 0.07);
+  color: var(--accent-strong);
+}
+
+.history-actions {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.history-empty {
+  padding: 18px;
+  color: var(--faint);
+  text-align: center;
+  border: 1px dashed var(--line-strong);
+  border-radius: 8px;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.86);
+  cursor: default;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-content {
+  width: min(1440px, 100%);
+  max-height: calc(100vh - 48px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 300px);
+  gap: 14px;
+  align-items: stretch;
+  cursor: default;
+}
+
+.modal-image-stage {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal img {
+  max-width: 100%;
+  max-height: calc(100vh - 48px);
+  object-fit: contain;
+  cursor: default;
+}
+
+.modal-info {
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  align-self: stretch;
+  border: 1px solid rgba(226, 232, 240, 0.18);
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.78);
+  color: #dbeafe;
+  padding: 12px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+  cursor: default;
+}
+
+.modal-info-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.modal-info-title {
+  margin: 0;
+  color: #eff6ff;
+  font-size: 12px;
+  font-weight: 760;
+}
+
+.modal-copy-btn {
+  min-height: 26px;
+  padding: 0 9px;
+  border: 1px solid rgba(191, 219, 254, 0.28);
+  border-radius: 6px;
+  background: rgba(30, 64, 175, 0.38);
+  color: #eff6ff;
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.modal-copy-btn:hover {
+  background: rgba(37, 99, 235, 0.46);
+}
+
+.modal-detail-grid {
+  display: grid;
+  gap: 7px;
+  margin-bottom: 11px;
+  color: #bfdbfe;
+  font-size: 11px;
+}
+
+.modal-detail-grid div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid rgba(191, 219, 254, 0.12);
+  padding-bottom: 5px;
+}
+
+.modal-detail-grid span {
+  color: #93a4bd;
+}
+
+.modal-prompt {
+  margin: 0;
+  max-height: min(44vh, 420px);
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #e5eefc;
+  font: 12px/1.55 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.modal-reference-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 11px;
+}
+
+.modal-reference-strip img {
+  width: 42px;
+  height: 42px;
+  max-width: none;
+  max-height: none;
+  border: 1px solid rgba(191, 219, 254, 0.2);
+  border-radius: 6px;
+  object-fit: cover;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.modal-reference-empty {
+  color: #93a4bd;
+  font-size: 11px;
+}
+
+@media (max-width: 980px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .side-stack {
+    position: static;
+  }
+
+  .topbar-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .top-actions {
+    justify-content: flex-start;
+  }
+
+  .results-section {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar-inner,
+  .layout {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .layout {
+    padding-top: 12px;
+  }
+
+  .field-row,
+  .field-row.three,
+  .prompt-group-grid,
+  .balance-grid,
+  .run-summary,
+  .tabs {
+    grid-template-columns: 1fr;
+  }
+
+  .balance-pill,
+  .metric {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .balance-pill:last-child,
+  .metric:last-child {
+    border-bottom: 0;
+  }
+
+  textarea {
+    min-height: 230px;
+    font-size: 16px;
+  }
+
+  #prompt,
+  .prompt-group > textarea {
+    min-height: 56vh;
+  }
+
+  .reference-body {
+    grid-template-columns: 1fr;
+  }
+
+input,
+select {
+    font-size: 16px;
+  }
+
+  .history-item {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .history-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+
+  .prompt-group-head {
+    grid-template-columns: 1fr;
+  }
+
+  .prompt-group-actions {
+    justify-content: flex-start;
+  }
+
+  .history-panel {
+    padding: 10px;
+  }
+
+  .modal {
+    padding: 10px;
+  }
+
+  .modal-content {
+    max-height: calc(100vh - 20px);
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .modal img {
+    max-height: 62vh;
+  }
+
+  .modal-info {
+    max-height: 28vh;
+  }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>APIMart 批量出图</h1>
+        <p>gpt-image-2 / gpt-image-2-official · 批量提交、断点查询、历史复查</p>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-primary" id="runBtn" type="button">生成</button>
+        <button class="btn btn-secondary" id="resumeBtn" type="button" style="display:none;">继续上次</button>
+        <button class="btn btn-secondary" id="historyBtn" type="button">历史</button>
+        <button class="btn btn-secondary" id="readmeBtn" type="button">说明</button>
+        <button class="btn btn-secondary btn-danger" id="clearBtn" type="button">新建</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stack editor-stack">
+      <div class="panel">
+        <div class="panel-body form-stack prompt-workspace">
+          <div class="prompt-toolbar is-multi">
+            <div class="mode-note">提示词窗口</div>
+            <button class="btn btn-secondary btn-small" id="addPromptGroupBtn" type="button">添加窗口</button>
+          </div>
+
+          <div class="prompt-groups-panel" id="promptGroupsPanel">
+            <div class="prompt-groups" id="promptGroups"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="stack side-stack">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">模型与参数</h2>
+        </div>
+        <div class="panel-body form-stack">
+          <div class="key-grid">
+            <div class="field">
+              <label for="apiKey">API Key</label>
+              <input type="password" id="apiKey" placeholder="sk-xxxxxxxxxx" autocomplete="off">
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="showKey">显示
+            </label>
+          </div>
+
+          <div class="tabs">
+            <button class="tab active" type="button" data-model="gpt-image-2">
+              <strong>gpt-image-2</strong>
+              <span>codex · 1k $0.006 / 2k $0.012 / 4k $0.018</span>
+            </button>
+            <button class="tab" type="button" data-model="gpt-image-2-official">
+              <strong>gpt-image-2-official</strong>
+              <span>官方通道 · 按 quality 计费</span>
+            </button>
+          </div>
+
+          <div class="model-panel active" id="panel-gpt-image-2">
+            <div class="field-row three">
+              <div class="field single-scope-field">
+                <label>张数</label>
+                <div class="count-control">
+                  <div class="count-presets">
+                    <button type="button" data-count-preset="2">2</button>
+                    <button type="button" data-count-preset="3">3</button>
+                    <button type="button" data-count-preset="4">4</button>
+                  </div>
+                  <input type="number" class="count-input" value="4" min="1" max="20">
+                </div>
+              </div>
+              <div class="field single-scope-field">
+                <label>比例</label>
+                <select class="size-input"></select>
+              </div>
+              <div class="field single-scope-field">
+                <label>分辨率</label>
+                <select class="resolution-input"></select>
+              </div>
+            </div>
+            <div class="field">
+              <label>并发数</label>
+              <input type="number" class="concurrency-input" value="4" min="1" max="10">
+            </div>
+          </div>
+
+          <div class="model-panel" id="panel-gpt-image-2-official">
+            <div class="field-row three">
+              <div class="field single-scope-field">
+                <label>张数</label>
+                <div class="count-control">
+                  <div class="count-presets">
+                    <button type="button" data-count-preset="2">2</button>
+                    <button type="button" data-count-preset="3">3</button>
+                    <button type="button" data-count-preset="4">4</button>
+                  </div>
+                  <input type="number" class="count-input" value="4" min="1" max="20">
+                </div>
+              </div>
+              <div class="field single-scope-field">
+                <label>比例</label>
+                <select class="size-input"></select>
+              </div>
+              <div class="field single-scope-field">
+                <label>分辨率</label>
+                <select class="resolution-input"></select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>quality</label>
+                <select class="quality-input">
+                  <option value="auto" selected>auto</option>
+                  <option value="low">low</option>
+                  <option value="medium">medium</option>
+                  <option value="high">high</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>background</label>
+                <select class="background-input">
+                  <option value="auto" selected>auto</option>
+                  <option value="opaque">opaque</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>output_format</label>
+                <select class="format-input">
+                  <option value="png" selected>png</option>
+                  <option value="jpeg">jpeg</option>
+                  <option value="webp">webp</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>moderation</label>
+                <select class="moderation-input">
+                  <option value="auto" selected>auto</option>
+                  <option value="low">low (宽松)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label>并发数</label>
+              <input type="number" class="concurrency-input" value="4" min="1" max="10">
+            </div>
+          </div>
+
+          <div class="cost-box" id="costHint"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">余额</h2>
+          <button class="btn btn-secondary btn-small" id="balanceBtn" type="button">刷新余额</button>
+        </div>
+        <div class="panel-body">
+          <div class="balance-grid" id="balanceBar">
+            <div class="balance-pill"><span>账户余额</span><b id="balanceRemain">未查询</b></div>
+            <div class="balance-pill"><span>已用</span><b id="balanceUsed">未查询</b></div>
+            <div class="balance-pill"><span>本次扣款</span><b id="balanceSpent">未生成</b></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="stack results-section">
+      <div class="panel">
+        <div class="panel-head output-head">
+          <h2 class="panel-title">结果</h2>
+          <div class="result-toolbar">
+            <div class="run-summary">
+              <div class="metric"><span>总数</span><b id="metricTotal">0</b></div>
+              <div class="metric"><span>完成</span><b id="metricDone">0</b></div>
+              <div class="metric"><span>失败</span><b id="metricFailed">0</b></div>
+              <div class="metric metric-state"><span>状态</span><div class="metric-value-row"><b id="metricState">待命</b><button class="metric-query-btn" id="resultQueryBtn" type="button" style="display:none;">查询</button></div></div>
+            </div>
+            <button class="btn btn-secondary btn-small result-download-btn" id="downloadAllBtn" type="button" style="display:none;">下载全部</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="gallery" id="gallery">
+            <div class="gallery-empty">还没有图片，填好 prompt 点生成吧</div>
+          </div>
+        </div>
+        <div class="status" id="status"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="history-panel" id="historyPanel" aria-modal="true" role="dialog">
+    <div class="history-dialog">
+      <div class="panel-head">
+        <h2 class="panel-title">历史任务</h2>
+        <button class="btn btn-secondary btn-small" id="closeHistoryBtn" type="button">关闭</button>
+      </div>
+      <div class="panel-body">
+        <div class="history-tools">
+          <div class="history-stats" id="historyStats"></div>
+          <div class="history-filters" id="historyFilters">
+            <button class="btn btn-secondary btn-small history-filter-btn active" type="button" data-history-filter="all">全部</button>
+            <button class="btn btn-secondary btn-small history-filter-btn" type="button" data-history-filter="cleanable">可清理</button>
+            <button class="btn btn-secondary btn-small history-filter-btn" type="button" data-history-filter="undownloaded">未处理</button>
+            <button class="btn btn-secondary btn-small history-filter-btn" type="button" data-history-filter="timeout">待查/超时</button>
+            <button class="btn btn-secondary btn-small history-filter-btn" type="button" data-history-filter="failed">失败</button>
+          </div>
+          <div class="history-bulk-actions">
+            <button class="btn btn-secondary btn-small" id="historySelectVisibleBtn" type="button">全选当前</button>
+            <button class="btn btn-secondary btn-small" id="historyDeleteSelectedBtn" type="button">删除选中</button>
+            <button class="btn btn-secondary btn-small" id="historyDeleteCleanableBtn" type="button">删除可清理</button>
+            <button class="btn btn-secondary btn-small" id="historyQueryTimeoutBtn" type="button">查询待查/超时</button>
+            <button class="btn btn-secondary btn-small" id="historyUndoDeleteBtn" type="button" style="display:none;">撤销删除</button>
+          </div>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="history-panel" id="readmePanel" aria-modal="true" role="dialog">
+    <div class="history-dialog readme-dialog">
+      <div class="panel-head">
+        <h2 class="panel-title">README / 维护说明</h2>
+        <button class="btn btn-secondary btn-small" id="closeReadmeBtn" type="button">关闭</button>
+      </div>
+      <div class="panel-body readme-body">
+        <section>
+          <h3>文件</h3>
+          <p>主文件：<code>index.html</code></p>
+          <p>这是一个无依赖单文件工具，可以通过 GitHub Pages 或直接用浏览器打开使用。</p>
+        </section>
+        <section>
+          <h3>当前界面结构</h3>
+          <ul>
+            <li>顶部命令栏：生成、继续上次、历史、说明、新建。</li>
+            <li>左侧主工作区：提示词窗口编辑；一个窗口就是单窗口批量，多个窗口就是并行多窗口。</li>
+            <li>右侧参数区：API Key、模型、张数、比例、分辨率、并发、费用和余额。</li>
+            <li>底部结果区：紧凑缩略图预览，状态旁可继续查询，右侧提供下载全部。</li>
+            <li>图片预览：点击图片放大，右侧窄栏显示当前图片对应的 prompt、参数、参考图和复制按钮。</li>
+            <li>二级弹窗：历史任务和本 README。历史默认按最近时间从新到旧排序。</li>
+          </ul>
+        </section>
+        <section>
+          <h3>保留功能</h3>
+          <ul>
+            <li>支持 <code>gpt-image-2</code> 和 <code>gpt-image-2-official</code>。</li>
+            <li>支持单窗口批量出图、多窗口平行出图。</li>
+            <li>每个窗口独立设置张数、比例、分辨率。</li>
+            <li>支持参考图：点击上传、拖拽上传、复制粘贴 JPEG/PNG/WebP；最多 16 张；每个窗口独立带自己的参考图。</li>
+            <li>支持并发提交、批量轮询、超时后继续查询、历史复查。</li>
+            <li>支持余额刷新、费用估算、单张下载、下载全部、已处理标记；跨域图片下载受图片服务器响应头限制，单张下载失败时会在新标签打开直链并标记已处理。</li>
+            <li>支持历史筛选、勾选删除、删除可清理、撤销最近一次删除。</li>
+          </ul>
+        </section>
+        <section>
+          <h3>历史清理规则</h3>
+          <ul>
+            <li>可清理：纯失败任务，或所有成功图片都已处理且没有待查/超时的任务。</li>
+            <li>不自动清理：存在未处理成功图、待查任务或查询超时任务的历史。</li>
+            <li>查询待查/超时会继续使用原任务 ID 查询，不重新提交生成任务。</li>
+          </ul>
+        </section>
+        <section>
+          <h3>接口</h3>
+          <ul>
+            <li><code>BASE_URL</code>：<code>https://api.apimart.ai/v1</code></li>
+            <li>提交任务：<code>POST /images/generations</code></li>
+            <li>参考图字段：上传/粘贴图会转为 <code>data:image</code>；有参考图时在提交 payload 里附加 <code>image_urls</code> 数组；无参考图时不传该字段。</li>
+            <li>批量查询：<code>POST /tasks/batch</code></li>
+            <li>单任务查询：<code>GET /tasks/{task_id}</code></li>
+            <li>余额查询：<code>GET /user/balance</code></li>
+          </ul>
+        </section>
+        <section>
+          <h3>本地存储 key</h3>
+          <ul>
+            <li><code>apimart_key</code>：API Key。</li>
+            <li><code>apimart_last_image_job</code>：最近一次任务，用于继续上次。</li>
+            <li><code>apimart_image_job_history</code>：历史任务，最多保留 30 条。</li>
+            <li><code>apimart_prompt_groups</code>：多 prompt 草稿。</li>
+            <li><code>apimart_reference_image_urls</code>：旧版全局参考图草稿兼容 key；当前窗口模式不再使用全局参考图区。</li>
+            <li><code>apimart_downloaded_image_urls</code>：已处理图片 URL 记录。</li>
+            <li><code>apimart_last_model</code>、<code>apimart_prompt_mode</code>：上次选择的模型和模式。</li>
+            <li>这些数据都保存在当前浏览器、当前域名/文件来源的 <code>localStorage</code>，不会自动同步到云端。</li>
+          </ul>
+        </section>
+        <section>
+          <h3>修改入口</h3>
+          <ul>
+            <li>视觉样式：改 <code>&lt;style&gt;</code>，优先从 <code>:root</code> 里的颜色变量和按钮/面板样式开始。</li>
+            <li>左侧 prompt 布局：查 <code>prompt-workspace</code>、<code>prompt-toolbar</code>、<code>prompt-group</code>、<code>reference-panel</code>。</li>
+            <li>右侧参数布局：查 <code>side-stack</code>、<code>model-panel</code>、<code>balance-grid</code>。</li>
+            <li>历史弹窗：查 <code>historyPanel</code>、<code>renderHistory()</code>、<code>resumeJob()</code>。</li>
+            <li>图片预览：查 <code>modal</code>、<code>openImageModal()</code>、<code>copyModalPrompt()</code>。</li>
+            <li>任务流程：查 <code>runGeneration()</code>、<code>submitTask()</code>、<code>pollBatch()</code>、<code>handleTaskResult()</code>。</li>
+          </ul>
+        </section>
+        <section>
+          <h3>修改注意</h3>
+          <ul>
+            <li>不要轻易改 localStorage key，否则旧历史和草稿会丢兼容。</li>
+            <li>不要改接口路径和 payload 字段，除非 APIMart API 变了。</li>
+            <li>参考图走 <code>image_urls</code>；没有参考图时不要传空数组，保持纯文生图 payload 简洁。本地上传图不要写入历史，避免 localStorage 超限。</li>
+            <li>UI 可以大改，但要保留长 prompt 编辑优先、结果紧凑预览、历史二级窗口这三个原则。</li>
+            <li>每次修改后至少做 JS 语法检查和浏览器加载检查。</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-content" id="modalContent">
+    <div class="modal-image-stage">
+      <img id="modalImg" src="" alt="">
+    </div>
+    <aside class="modal-info">
+      <div class="modal-info-head">
+        <h2 class="modal-info-title" id="modalPromptTitle">提示词</h2>
+        <button class="modal-copy-btn" id="copyPromptBtn" type="button">复制</button>
+      </div>
+      <div class="modal-detail-grid" id="modalPromptMeta"></div>
+      <div class="modal-reference-strip" id="modalReferenceStrip"></div>
+      <pre class="modal-prompt" id="modalPromptText"></pre>
+    </aside>
+  </div>
+</div>
+
+<script>
+const BASE_URL = "https://api.apimart.ai/v1";
+const JOB_STORAGE_KEY = "apimart_last_image_job";
+const HISTORY_STORAGE_KEY = "apimart_image_job_history";
+const PROMPT_GROUPS_STORAGE_KEY = "apimart_prompt_groups";
+const REFERENCE_URLS_STORAGE_KEY = "apimart_reference_image_urls";
+const DOWNLOADED_URLS_STORAGE_KEY = "apimart_downloaded_image_urls";
+const MAX_HISTORY_JOBS = 30;
+const MAX_REFERENCE_IMAGES = 16;
+const MAX_REFERENCE_IMAGE_BYTES = 20 * 1024 * 1024;
+const MAX_REFERENCE_TOTAL_BYTES = 256 * 1024 * 1024;
+const USD_CNY_RATE = 6.77;
+
+const SIZE_OPTIONS = [
+  ["auto", "auto (自动)"],
+  ["1:1", "1:1 方形"],
+  ["3:2", "3:2"],
+  ["2:3", "2:3"],
+  ["4:3", "4:3"],
+  ["3:4", "3:4"],
+  ["5:4", "5:4"],
+  ["4:5", "4:5"],
+  ["16:9", "16:9 横版"],
+  ["9:16", "9:16 竖版"],
+  ["2:1", "2:1"],
+  ["1:2", "1:2"],
+  ["21:9", "21:9 超宽"],
+  ["9:21", "9:21 超窄"],
+];
+
+const RESOLUTION_OPTIONS = ["1k", "2k", "4k"];
+
+const PRICE_TABLE = {
+  "gpt-image-2": {
+    "1k": 0.006,
+    "2k": 0.012,
+    "4k": 0.018,
+  },
+  "gpt-image-2-official": {
+    "1k": { low: 0.00608, medium: 0.0536, high: 0.2136 },
+    "2k": { low: 0.0108, medium: 0.0982, high: 0.3792 },
+    "4k": { low: 0.0216, medium: 0.1964, high: 0.7584 },
+  },
+};
+
+const $ = (id) => document.getElementById(id);
+const state = {
+  currentModel: localStorage.getItem("apimart_last_model") === "gpt-image-2-official" ? "gpt-image-2-official" : "gpt-image-2",
+  promptMode: "multi",
+  singleReferenceImages: loadSingleReferenceImages(),
+  promptGroupDrafts: loadPromptGroupDrafts(),
+  completedImages: [],
+  cardStartTimes: {},
+  downloadedUrls: loadDownloadedUrls(),
+  galleryTimer: null,
+  activePoll: null,
+  activeRunId: 0,
+  activeHistoryJobId: null,
+  activeReferenceTarget: null,
+  historyFilter: "all",
+  lastDeletedHistory: null,
+  lastBalance: null,
+  metrics: { total: 0, done: 0, failed: 0, state: "待命" },
+};
+
+function escapeHtml(value) {
+  return String(value || "").replace(/[<>&"]/g, ch => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[ch]));
+}
+
+function clampNumber(value, min, max, fallback) {
+  const n = parseInt(value, 10);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(max, Math.max(min, n));
+}
+
+function optionHtml(options, selected) {
+  return options.map(opt => {
+    const value = Array.isArray(opt) ? opt[0] : opt;
+    const label = Array.isArray(opt) ? opt[1] : opt;
+    return `<option value="${escapeHtml(value)}"${value === selected ? " selected" : ""}>${escapeHtml(label)}</option>`;
+  }).join("");
+}
+
+function isHttpReferenceUrl(url) {
+  return /^https?:\/\//i.test(String(url || ""));
+}
+
+function isImageDataUrl(url) {
+  return /^data:image\//i.test(String(url || ""));
+}
+
+function normalizeReferenceImages(value) {
+  const list = Array.isArray(value) ? value : [];
+  return list.map((item, index) => {
+    if (typeof item === "string") {
+      return {
+        id: `ref_${Date.now()}_${index}_${Math.random().toString(16).slice(2)}`,
+        url: item,
+        name: isHttpReferenceUrl(item) ? new URL(item).pathname.split("/").pop() || "URL image" : "uploaded image",
+        size: 0,
+        type: isImageDataUrl(item) ? "data:image" : "url",
+        transient: !isHttpReferenceUrl(item),
+      };
+    }
+    return {
+      id: item.id || `ref_${Date.now()}_${index}_${Math.random().toString(16).slice(2)}`,
+      url: item.url || "",
+      name: item.name || "reference image",
+      size: Number(item.size || 0),
+      type: item.type || "",
+      transient: !!item.transient || !isHttpReferenceUrl(item.url),
+    };
+  }).filter(item => item.url && (isHttpReferenceUrl(item.url) || isImageDataUrl(item.url))).slice(0, MAX_REFERENCE_IMAGES);
+}
+
+function persistableReferenceImages(images) {
+  return normalizeReferenceImages(images)
+    .filter(item => isHttpReferenceUrl(item.url))
+    .map(item => ({ ...item, transient: false }));
+}
+
+function validateReferenceImages(images, strict = false) {
+  const refs = normalizeReferenceImages(images);
+  if (strict && refs.length > MAX_REFERENCE_IMAGES) throw new Error(`参考图最多 ${MAX_REFERENCE_IMAGES} 张`);
+  const invalid = refs.find(item => !isHttpReferenceUrl(item.url) && !isImageDataUrl(item.url));
+  if (strict && invalid) throw new Error("参考图只支持上传或粘贴的图片");
+  const oversize = refs.find(item => item.size > MAX_REFERENCE_IMAGE_BYTES);
+  if (strict && oversize) throw new Error(`${oversize.name} 超过 20MB`);
+  return refs.map(item => item.url);
+}
+
+function sanitizeReferenceImagesForStorage(images) {
+  return normalizeReferenceImages(images).map(item => {
+    if (isHttpReferenceUrl(item.url)) return { ...item, transient: false };
+    return {
+      id: item.id,
+      url: "",
+      name: item.name,
+      size: item.size,
+      type: item.type,
+      transient: true,
+      omitted: true,
+    };
+  });
+}
+
+function renderReferencePreview(container, images) {
+  if (!container) return;
+  const valid = normalizeReferenceImages(images).filter(item => item.url);
+  container.innerHTML = valid.length
+    ? valid.map((item, index) => `
+      <div class="reference-thumb-wrap">
+        <img src="${escapeHtml(item.url)}" alt="ref-${index + 1}" title="${escapeHtml(item.name)}">
+        <button class="reference-remove" type="button" data-reference-remove="${escapeHtml(item.id)}" title="移除">×</button>
+      </div>
+    `).join("")
+    : '<span class="reference-empty">点击、拖拽或粘贴图片到左边区域，最多16张</span>';
+}
+
+function renderSingleReferencePreview() {
+  renderReferencePreview($("referencePreview"), state.singleReferenceImages);
+}
+
+function renderAllReferencePreviews() {
+  renderSingleReferencePreview();
+  document.querySelectorAll(".prompt-group").forEach(groupEl => {
+    const group = state.promptGroupDrafts.find(g => g.id === groupEl.dataset.groupId);
+    renderReferencePreview(groupEl.querySelector("[data-reference-preview]"), group?.referenceImages || []);
+  });
+}
+
+function getReferenceTarget(scope, groupId = null) {
+  if (scope === "single") {
+    return {
+      images: state.singleReferenceImages,
+      set(images) {
+        state.singleReferenceImages = normalizeReferenceImages(images);
+        saveSingleReferenceImages();
+        renderSingleReferencePreview();
+      },
+    };
+  }
+  const group = state.promptGroupDrafts.find(item => item.id === groupId);
+  return group ? {
+    images: group.referenceImages || [],
+    set(images) {
+      group.referenceImages = normalizeReferenceImages(images);
+      savePromptGroupDrafts();
+      renderAllReferencePreviews();
+    },
+  } : null;
+}
+
+function setActiveReferenceTarget(scope, groupId = null) {
+  state.activeReferenceTarget = { scope, groupId };
+  document.querySelectorAll(".reference-panel").forEach(panel => panel.classList.remove("active-reference"));
+  const drop = [...document.querySelectorAll("[data-reference-drop]")]
+    .find(el => el.dataset.referenceScope === scope && (el.dataset.groupId || null) === (groupId || null));
+  drop?.closest(".reference-panel")?.classList.add("active-reference");
+}
+
+function getDefaultReferenceTarget() {
+  if (state.activeReferenceTarget) return state.activeReferenceTarget;
+  const firstGroup = state.promptGroupDrafts.find(group => (group.prompt || "").trim()) || state.promptGroupDrafts[0];
+  return firstGroup ? { scope: "group", groupId: firstGroup.id } : { scope: "group", groupId: null };
+}
+
+function readFileAsDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error || new Error("读取图片失败"));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function addReferenceFiles(scope, groupId, files) {
+  const target = getReferenceTarget(scope, groupId);
+  if (!target) return;
+  const current = normalizeReferenceImages(target.images);
+  const available = MAX_REFERENCE_IMAGES - current.length;
+  if (available <= 0) {
+    alert(`参考图最多 ${MAX_REFERENCE_IMAGES} 张`);
+    return;
+  }
+  const selected = [...files].filter(file => /^image\/(jpeg|png|webp)$/i.test(file.type)).slice(0, available);
+  const oversize = selected.find(file => file.size > MAX_REFERENCE_IMAGE_BYTES);
+  if (oversize) {
+    alert(`${oversize.name} 超过 20MB`);
+    return;
+  }
+  const totalBytes = current.reduce((sum, item) => sum + Number(item.size || 0), 0) + selected.reduce((sum, file) => sum + file.size, 0);
+  if (totalBytes > MAX_REFERENCE_TOTAL_BYTES) {
+    alert("参考图总大小不能超过 256MB");
+    return;
+  }
+  const images = [];
+  for (const file of selected) {
+    const url = await readFileAsDataUrl(file);
+    images.push({
+      id: `ref_${Date.now()}_${Math.random().toString(16).slice(2)}`,
+      url,
+      name: file.name,
+      size: file.size,
+      type: file.type,
+      transient: true,
+    });
+  }
+  target.set([...current, ...images]);
+}
+
+function removeReferenceImage(scope, groupId, refId) {
+  const target = getReferenceTarget(scope, groupId);
+  if (!target) return;
+  target.set(normalizeReferenceImages(target.images).filter(item => item.id !== refId));
+}
+
+function populateSelects() {
+  document.querySelectorAll(".size-input").forEach(select => {
+    select.innerHTML = optionHtml(SIZE_OPTIONS, "16:9");
+  });
+  document.querySelectorAll(".resolution-input").forEach(select => {
+    select.innerHTML = optionHtml(RESOLUTION_OPTIONS, "2k");
+  });
+}
+
+function initApiKey() {
+  $("apiKey").value = localStorage.getItem("apimart_key") || "";
+  $("apiKey").addEventListener("input", e => {
+    localStorage.setItem("apimart_key", e.target.value.trim());
+  });
+  $("showKey").addEventListener("change", e => {
+    $("apiKey").type = e.target.checked ? "text" : "password";
+  });
+}
+
+function loadSingleReferenceImages() {
+  try {
+    return normalizeReferenceImages(JSON.parse(localStorage.getItem(REFERENCE_URLS_STORAGE_KEY) || "[]"));
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveSingleReferenceImages() {
+  localStorage.setItem(REFERENCE_URLS_STORAGE_KEY, JSON.stringify(persistableReferenceImages(state.singleReferenceImages)));
+}
+
+function makePromptGroup(overrides = {}) {
+  return {
+    id: overrides.id || `group_${Date.now()}_${Math.random().toString(16).slice(2)}`,
+    prompt: overrides.prompt || "",
+    count: clampNumber(overrides.count, 1, 20, 4),
+    size: overrides.size || "16:9",
+    resolution: overrides.resolution || "2k",
+    referenceImages: normalizeReferenceImages(overrides.referenceImages || overrides.referenceUrls || []),
+  };
+}
+
+function loadPromptGroupDrafts() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(PROMPT_GROUPS_STORAGE_KEY) || "[]");
+    if (Array.isArray(raw) && raw.length) return raw.map(makePromptGroup);
+  } catch (e) {}
+  return [makePromptGroup()];
+}
+
+function savePromptGroupDrafts() {
+  const drafts = state.promptGroupDrafts.map(group => ({
+    ...group,
+    referenceImages: persistableReferenceImages(group.referenceImages || []),
+  }));
+  localStorage.setItem(PROMPT_GROUPS_STORAGE_KEY, JSON.stringify(drafts));
+}
+
+function renderPromptGroups() {
+  $("promptGroups").innerHTML = state.promptGroupDrafts.map((group, index) => `
+    <div class="prompt-group" data-group-id="${group.id}">
+      <div class="prompt-group-head">
+        <div class="prompt-group-title">窗口 ${index + 1}</div>
+        <div class="prompt-group-grid">
+          <label class="compact-control">
+            <span>张数</span>
+            <span class="count-presets compact-presets">
+              <button type="button" data-count-preset="2">2</button>
+              <button type="button" data-count-preset="3">3</button>
+              <button type="button" data-count-preset="4">4</button>
+            </span>
+            <input type="number" data-field="count" value="${group.count}" min="1" max="20">
+          </label>
+          <label class="compact-control">
+            <span>比例</span>
+            <select data-field="size">${optionHtml(SIZE_OPTIONS, group.size)}</select>
+          </label>
+          <label class="compact-control">
+            <span>分辨率</span>
+            <select data-field="resolution">${optionHtml(RESOLUTION_OPTIONS, group.resolution)}</select>
+          </label>
+        </div>
+        <div class="prompt-group-actions">
+          <button class="btn btn-secondary btn-small" type="button" data-action="duplicate">复制</button>
+          <button class="btn btn-secondary btn-small btn-danger" type="button" data-action="remove">删除</button>
+        </div>
+      </div>
+      <textarea data-field="prompt" placeholder="粘贴这个窗口的完整提示词">${escapeHtml(group.prompt)}</textarea>
+      <div class="reference-panel">
+        <div class="reference-body">
+          <div class="reference-drop" data-reference-drop data-reference-scope="group" data-group-id="${group.id}" tabindex="0">
+            <input type="file" data-reference-file data-reference-scope="group" data-group-id="${group.id}" accept="image/jpeg,image/png,image/webp" multiple hidden>
+            <div class="reference-drop-icon">↑</div>
+            <div class="reference-drop-title">添加参考图</div>
+            <div class="reference-drop-sub">JPEG, PNG or WebP · max 20MB each</div>
+          </div>
+          <div class="reference-preview" data-reference-preview></div>
+        </div>
+      </div>
+    </div>
+  `).join("");
+  renderAllReferencePreviews();
+}
+
+function setPromptMode(mode) {
+  state.promptMode = "multi";
+  $("promptGroupsPanel").classList.add("show");
+  document.querySelector(".prompt-toolbar")?.classList.add("is-multi");
+  document.querySelectorAll(".single-scope-field").forEach(el => {
+    el.classList.add("is-hidden");
+  });
+  renderPromptGroups();
+  localStorage.setItem("apimart_prompt_mode", state.promptMode);
+  updateCost();
+}
+
+function initPromptGroups() {
+  $("addPromptGroupBtn").addEventListener("click", () => {
+    state.promptGroupDrafts.push(makePromptGroup());
+    savePromptGroupDrafts();
+    renderPromptGroups();
+    updateCost();
+  });
+  $("promptGroups").addEventListener("input", syncPromptGroupFromEvent);
+  $("promptGroups").addEventListener("change", syncPromptGroupFromEvent);
+  $("promptGroups").addEventListener("click", e => {
+    const btn = e.target.closest("button[data-action]");
+    const groupEl = e.target.closest(".prompt-group");
+    if (!btn || !groupEl) return;
+    const index = state.promptGroupDrafts.findIndex(g => g.id === groupEl.dataset.groupId);
+    if (index < 0) return;
+    if (btn.dataset.action === "remove") {
+      if (state.promptGroupDrafts.length === 1) {
+        state.promptGroupDrafts[0] = makePromptGroup();
+      } else {
+        state.promptGroupDrafts.splice(index, 1);
+      }
+    }
+    if (btn.dataset.action === "duplicate") {
+      state.promptGroupDrafts.splice(index + 1, 0, makePromptGroup({
+        ...state.promptGroupDrafts[index],
+        referenceImages: normalizeReferenceImages(state.promptGroupDrafts[index].referenceImages || []),
+        id: null,
+      }));
+    }
+    savePromptGroupDrafts();
+    renderPromptGroups();
+    updateCost();
+  });
+}
+
+function syncPromptGroupFromEvent(e) {
+  const groupEl = e.target.closest(".prompt-group");
+  const field = e.target.dataset.field;
+  if (!groupEl || !field) return;
+  const group = state.promptGroupDrafts.find(g => g.id === groupEl.dataset.groupId);
+  if (!group) return;
+  if (field === "count") group[field] = clampNumber(e.target.value, 1, 20, 1);
+  else group[field] = e.target.value;
+  savePromptGroupDrafts();
+  updateCost();
+  updateCountPresetStates();
+}
+
+function panelInput(selector) {
+  return document.querySelector(`#panel-${state.currentModel}`)?.querySelector(selector) || null;
+}
+
+function switchModel(model) {
+  state.currentModel = model;
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.classList.toggle("active", tab.dataset.model === model);
+  });
+  document.querySelectorAll(".model-panel").forEach(panel => {
+    panel.classList.toggle("active", panel.id === `panel-${model}`);
+  });
+  localStorage.setItem("apimart_last_model", model);
+  updateCost();
+}
+
+function initModelControls() {
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.addEventListener("click", () => switchModel(tab.dataset.model));
+  });
+  document.querySelectorAll(".count-input, .quality-input, .resolution-input").forEach(el => {
+    el.addEventListener("input", updateCost);
+    el.addEventListener("change", updateCost);
+  });
+  document.addEventListener("click", e => {
+    const btn = e.target.closest("button[data-count-preset]");
+    if (!btn) return;
+    const value = btn.dataset.countPreset;
+    const scope = btn.closest(".count-control") || btn.closest(".compact-control");
+    const input = scope?.querySelector('input[type="number"]');
+    if (!input) return;
+    input.value = value;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+    updateCountPresetStates();
+  });
+  document.addEventListener("input", e => {
+    if (e.target.matches('.count-input, input[data-field="count"]')) updateCountPresetStates();
+  });
+  $("prompt")?.addEventListener("input", updateCost);
+  switchModel(state.currentModel);
+}
+
+function updateCountPresetStates() {
+  document.querySelectorAll(".count-presets").forEach(group => {
+    const scope = group.closest(".count-control") || group.closest(".compact-control");
+    const input = scope?.querySelector('input[type="number"]');
+    const value = input?.value;
+    group.querySelectorAll("button[data-count-preset]").forEach(btn => {
+      btn.classList.toggle("is-active", btn.dataset.countPreset === value);
+    });
+  });
+}
+
+function getPromptGroups(strict = false) {
+  const groups = state.promptGroupDrafts
+    .map(g => ({
+      prompt: (g.prompt || "").trim(),
+      count: clampNumber(g.count, 1, 20, 1),
+      size: g.size || "16:9",
+      resolution: g.resolution || "2k",
+      referenceImages: normalizeReferenceImages(g.referenceImages || []),
+    }))
+    .filter(g => g.prompt)
+    .map(g => ({
+      ...g,
+      referenceUrls: validateReferenceImages(g.referenceImages, strict),
+    }));
+  if (strict && groups.length === 0) throw new Error("请至少填写一个提示词窗口的 prompt");
+  return groups;
+}
+
+function expandPromptGroups(groups) {
+  const items = [];
+  groups.forEach((group, groupIndex) => {
+    for (let copyIndex = 0; copyIndex < group.count; copyIndex++) {
+      items.push({
+        prompt: group.prompt,
+        size: group.size,
+        resolution: group.resolution,
+        referenceUrls: group.referenceUrls || [],
+        referenceImages: group.referenceImages || [],
+        referenceCount: group.referenceUrls?.length || group.referenceImages?.length || 0,
+        groupIndex,
+        copyIndex,
+        groupCount: group.count,
+      });
+    }
+  });
+  return items;
+}
+
+function getUnitPrice() {
+  const res = panelInput(".resolution-input")?.value || "2k";
+  return getUnitPriceFor(res);
+}
+
+function getUnitPriceFor(res) {
+  if (state.currentModel === "gpt-image-2") {
+    return PRICE_TABLE[state.currentModel][res] || PRICE_TABLE[state.currentModel]["2k"];
+  }
+  const quality = panelInput(".quality-input")?.value || "auto";
+  const tier = PRICE_TABLE["gpt-image-2-official"][res] || PRICE_TABLE["gpt-image-2-official"]["2k"];
+  return tier[quality === "auto" ? "medium" : quality] ?? tier.medium;
+}
+
+function formatUsd(amount) {
+  return `$${amount.toFixed(4)}`;
+}
+
+function formatRmb(amount) {
+  return `¥${amount.toFixed(2)}`;
+}
+
+function formatCost(amountUsd) {
+  return `${formatUsd(amountUsd)} / ${formatRmb(amountUsd * USD_CNY_RATE)}`;
+}
+
+function balanceToRmbText(value) {
+  if (value == null || Number.isNaN(Number(value))) return "未知";
+  return formatRmb(Number(value) * USD_CNY_RATE);
+}
+
+function taskCostOf(item) {
+  const cost = Number(item?.cost ?? item?.usage?.cost ?? item?.billing?.cost);
+  return Number.isFinite(cost) ? cost : null;
+}
+
+function isPriceEstimate() {
+  if (state.currentModel !== "gpt-image-2-official") return false;
+  const res = panelInput(".resolution-input")?.value || "2k";
+  const quality = panelInput(".quality-input")?.value || "auto";
+  return res === "4k" || quality === "auto";
+}
+
+function updateCost() {
+  const groups = getPromptGroups(false);
+  const items = expandPromptGroups(groups);
+  const count = items.length;
+  const res = panelInput(".resolution-input")?.value || "2k";
+  const unit = getUnitPrice();
+  const total = items.reduce((sum, item) => sum + getUnitPriceFor(item.resolution || res), 0);
+  const estimate = isPriceEstimate() ? " (估算)" : "";
+  $("costHint").innerHTML = count > 0
+    ? `${state.currentModel} · ${groups.length} 窗口 / ${count} 张合计 <b>${formatCost(total)}</b>${estimate}`
+    : "填写 prompt 后显示预估成本。";
+  updateCountPresetStates();
+}
+
+function setMetrics(patch = {}) {
+  state.metrics = { ...state.metrics, ...patch };
+  $("metricTotal").textContent = state.metrics.total;
+  $("metricDone").textContent = state.metrics.done;
+  $("metricFailed").textContent = state.metrics.failed;
+  $("metricState").textContent = state.metrics.state;
+  updateResultQueryButton();
+}
+
+function log(message) {
+  const el = $("status");
+  el.classList.add("show");
+  const time = new Date().toTimeString().slice(0, 8);
+  el.textContent += `[${time}] ${message}\n`;
+  el.scrollTop = el.scrollHeight;
+}
+
+function clearLog() {
+  const el = $("status");
+  el.textContent = "";
+  el.classList.remove("show");
+}
+
+async function apiPost(path, body, key) {
+  const res = await fetch(BASE_URL + path, {
+    method: "POST",
+    headers: {
+      "Authorization": `Bearer ${key}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`${res.status}: ${text.slice(0, 200)}`);
+  }
+  return res.json();
+}
+
+async function apiGet(path, key) {
+  const res = await fetch(BASE_URL + path, {
+    headers: { "Authorization": `Bearer ${key}` },
+  });
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`${res.status}: ${text.slice(0, 200)}`);
+  }
+  return res.json();
+}
+
+async function fetchUserBalance(key) {
+  const res = await apiGet("/user/balance", key);
+  return res.data || res;
+}
+
+function renderBalance(balance, spent = null) {
+  if (!balance || balance.success === false) {
+    $("balanceRemain").textContent = balance?.message || "查询失败";
+    return;
+  }
+  state.lastBalance = balance;
+  $("balanceRemain").textContent = balance.unlimited_quota ? "无限额度" : balanceToRmbText(balance.remain_balance);
+  $("balanceUsed").textContent = balanceToRmbText(balance.used_balance);
+  if (spent != null) $("balanceSpent").textContent = balanceToRmbText(spent);
+}
+
+async function refreshBalance(key, silent = false) {
+  if (!key) {
+    if (!silent) alert("请先填 API Key");
+    return null;
+  }
+  try {
+    const balance = await fetchUserBalance(key);
+    renderBalance(balance);
+    if (!silent) log(`余额: ${balance.unlimited_quota ? "无限额度" : balanceToRmbText(balance.remain_balance)} / 已用 ${balanceToRmbText(balance.used_balance)}`);
+    return balance;
+  } catch (e) {
+    $("balanceRemain").textContent = "查询失败";
+    if (!silent) log(`余额查询失败: ${e.message}`);
+    return null;
+  }
+}
+
+async function submitTask(payload, key) {
+  const resp = await apiPost("/images/generations", payload, key);
+  const data = resp.data;
+  if (Array.isArray(data) && data.length) return data[0].task_id;
+  if (data && typeof data === "object") return data.task_id;
+  throw new Error("提交响应异常: " + JSON.stringify(resp).slice(0, 200));
+}
+
+async function pollBatch(taskIds, key, onProgress) {
+  const pending = new Set(taskIds);
+  const finished = {};
+  const startTime = Date.now();
+  const timeoutMs = 10 * 60 * 1000;
+  let useBatch = true;
+
+  async function fetchFullResult(taskId) {
+    const res = await apiGet(`/tasks/${taskId}`, key);
+    return res.data || res;
+  }
+
+  while (pending.size > 0 && Date.now() - startTime < timeoutMs) {
+    let statusItems = [];
+    try {
+      if (useBatch) {
+        const res = await apiPost("/tasks/batch", { task_ids: [...pending] }, key);
+        statusItems = Array.isArray(res.data) ? res.data : (res.data ? [res.data] : []);
+      } else {
+        for (const taskId of [...pending]) {
+          try {
+            statusItems.push(await fetchFullResult(taskId));
+          } catch (e) {}
+        }
+      }
+    } catch (e) {
+      if (useBatch) {
+        log(`batch 接口失败，改用单个查询: ${e.message}`);
+        useBatch = false;
+        continue;
+      }
+      throw e;
+    }
+
+    const newlyDone = [];
+    for (const item of statusItems) {
+      const taskId = item.id || item.task_id;
+      const status = item.status;
+      if (!taskId || !pending.has(taskId)) continue;
+      if (status === "completed" || status === "failed") newlyDone.push({ taskId, status, summary: item });
+    }
+
+    for (const { taskId, status, summary } of newlyDone) {
+      let fullItem = summary;
+      if (!summary?.result?.images && status === "completed") {
+        try {
+          fullItem = await fetchFullResult(taskId);
+        } catch (e) {
+          log(`拉取 ${taskId} 完整结果失败: ${e.message}`);
+        }
+      }
+      finished[taskId] = fullItem;
+      pending.delete(taskId);
+      onProgress?.(taskId, fullItem);
+    }
+
+    if (pending.size > 0) await new Promise(resolve => setTimeout(resolve, 3000));
+  }
+
+  for (const taskId of pending) {
+    const timeoutItem = { id: taskId, status: "timeout" };
+    finished[taskId] = timeoutItem;
+    onProgress?.(taskId, timeoutItem);
+  }
+  return finished;
+}
+
+function fmtDuration(ms) {
+  const seconds = ms / 1000;
+  if (seconds < 60) return `${seconds.toFixed(1)}s`;
+  const minutes = Math.floor(seconds / 60);
+  return `${minutes}m${(seconds - minutes * 60).toFixed(1)}s`;
+}
+
+function taskElapsedMs(item, fallbackMs = null) {
+  const actual = Number(item?.actual_time);
+  if (Number.isFinite(actual) && actual >= 0) return actual * 1000;
+  const created = Number(item?.created);
+  const completed = Number(item?.completed);
+  if (Number.isFinite(created) && Number.isFinite(completed) && completed >= created) return (completed - created) * 1000;
+  return fallbackMs ?? 0;
+}
+
+function stopGalleryTimer() {
+  if (state.galleryTimer) {
+    clearInterval(state.galleryTimer);
+    state.galleryTimer = null;
+  }
+}
+
+function startGalleryTimer() {
+  stopGalleryTimer();
+  state.galleryTimer = setInterval(() => {
+    for (const [index, start] of Object.entries(state.cardStartTimes)) {
+      const timer = $(`timer-${index}`);
+      if (timer) timer.textContent = fmtDuration(Date.now() - start);
+    }
+  }, 1000);
+}
+
+function promptItemLabel(item, detailed = false) {
+  if (!item) return "";
+  const prefix = detailed
+    ? `G${item.groupIndex + 1}.${item.copyIndex + 1}/${item.groupCount}`
+    : `G${item.groupIndex + 1}`;
+  const refCount = item.referenceCount || item.referenceUrls?.length || item.referenceImages?.length || 0;
+  const refs = refCount ? ` · 参考图${refCount}` : "";
+  return `${prefix} · ${item.size || ""} · ${item.resolution || ""}${refs} · ${item.prompt || ""}`;
+}
+
+function resetGallery(count, startTimes = null, promptItems = null, options = {}) {
+  stopGalleryTimer();
+  state.cardStartTimes = {};
+  state.completedImages = [];
+  $("downloadAllBtn").style.display = "none";
+  $("gallery").innerHTML = "";
+  setMetrics({ total: count, done: 0, failed: 0, state: options.paused ? "待查询" : "生成中" });
+
+  const now = Date.now();
+  for (let index = 0; index < count; index++) {
+    state.cardStartTimes[index] = startTimes?.[index] || now;
+    const item = promptItems?.[index] || null;
+    const label = promptItemLabel(item);
+    const card = document.createElement("div");
+    card.className = "img-card placeholder";
+    card.id = `card-${index}`;
+    card.innerHTML = `
+      <div class="img-wrap">${options.paused ? `待查询 #${index + 1}` : `生成中 #${index + 1}`}</div>
+      <div class="card-meta">
+        <span class="idx">#${index + 1}</span>
+        <span id="timer-${index}">${options.paused ? "待查询" : "0.0s"}</span>
+      </div>
+      ${label ? `<div class="prompt-meta" title="${escapeHtml(item.prompt)}">${escapeHtml(label).slice(0, 120)}</div>` : ""}
+    `;
+    $("gallery").appendChild(card);
+  }
+
+  if (!options.paused && count > 0) startGalleryTimer();
+}
+
+function clearCardTimer(index) {
+  delete state.cardStartTimes[index];
+}
+
+function addDoneMetric() {
+  setMetrics({ done: state.metrics.done + 1 });
+}
+
+function addFailedMetric() {
+  setMetrics({ failed: state.metrics.failed + 1 });
+}
+
+function openImageModal({ url, index, taskId, elapsed, promptItem }) {
+  $("modalImg").src = url;
+  $("modalImg").alt = `img-${index + 1}`;
+  const prompt = promptItem?.prompt || "";
+  $("modalPromptTitle").textContent = `#${index + 1} 提示词`;
+  $("modalPromptText").textContent = prompt || "这张图没有保存到提示词";
+  $("copyPromptBtn").disabled = !prompt;
+  $("copyPromptBtn").textContent = "复制";
+  const meta = [
+    ["窗口", promptItem ? `G${promptItem.groupIndex + 1}.${promptItem.copyIndex + 1}/${promptItem.groupCount}` : "-"],
+    ["比例", promptItem?.size || "-"],
+    ["分辨率", promptItem?.resolution || "-"],
+    ["参考图", promptItem?.referenceCount || promptItem?.referenceUrls?.length ? `${promptItem.referenceCount || promptItem.referenceUrls.length} 张` : "无"],
+    ["耗时", elapsed != null ? fmtDuration(elapsed) : "-"],
+    ["Task ID", taskId || "-"],
+  ];
+  $("modalPromptMeta").innerHTML = meta.map(([label, value]) => `
+    <div><span>${escapeHtml(label)}</span><b title="${escapeHtml(value)}">${escapeHtml(value)}</b></div>
+  `).join("");
+  const refs = normalizeReferenceImages(promptItem?.referenceImages || []);
+  const omittedCount = Math.max(0, (promptItem?.referenceCount || 0) - refs.filter(ref => ref.url).length);
+  $("modalReferenceStrip").innerHTML = refs.length
+    ? refs.map((ref, refIndex) => `<img src="${escapeHtml(ref.url)}" alt="ref-${refIndex + 1}" title="${escapeHtml(ref.name)}">`).join("") + (omittedCount ? `<span class="modal-reference-empty">另有 ${omittedCount} 张本地上传参考图未持久保存</span>` : "")
+    : (promptItem?.referenceCount ? `<span class="modal-reference-empty">生成时使用过 ${promptItem.referenceCount} 张本地上传参考图，未持久保存图片本体</span>` : '<span class="modal-reference-empty">无参考图</span>');
+  $("modal").classList.add("show");
+}
+
+async function copyModalPrompt() {
+  const text = $("modalPromptText").textContent || "";
+  if (!text || text === "这张图没有保存到提示词") return;
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (e) {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.style.position = "fixed";
+    textarea.style.left = "-9999px";
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand("copy");
+    textarea.remove();
+  }
+  $("copyPromptBtn").textContent = "已复制";
+  setTimeout(() => {
+    if ($("copyPromptBtn")) $("copyPromptBtn").textContent = "复制";
+  }, 1200);
+}
+
+function fillCard(index, url, taskId = null, fixedElapsed = null, promptItem = null) {
+  const card = $(`card-${index}`);
+  if (!card) return;
+  clearCardTimer(index);
+  const elapsed = fixedElapsed ?? (Date.now() - (state.cardStartTimes[index] || Date.now()));
+  const label = promptItemLabel(promptItem, true);
+  card.className = "img-card";
+  card.innerHTML = `
+    <div class="img-wrap">
+      <img src="${escapeHtml(url)}" alt="img-${index}">
+      <button class="download-btn" type="button">下载</button>
+    </div>
+    <div class="card-meta">
+      <span class="idx">#${index + 1}</span>
+      <span>${fmtDuration(elapsed)}</span>
+    </div>
+    ${label ? `<div class="prompt-meta" title="${escapeHtml(promptItem.prompt)}">${escapeHtml(label).slice(0, 140)}</div>` : ""}
+  `;
+  card.querySelector("img").addEventListener("click", () => {
+    openImageModal({ url, index, taskId, elapsed, promptItem });
+  });
+  card.querySelector(".download-btn").addEventListener("click", e => {
+    e.stopPropagation();
+    downloadOne(url, index);
+  });
+  if (state.downloadedUrls.has(url)) markDownloaded(url, index, false);
+  if (!state.completedImages.some(img => img.index === index && img.url === url)) {
+    state.completedImages.push({ url, index, taskId, elapsed, prompt: promptItem?.prompt || "" });
+    addDoneMetric();
+  }
+  $("downloadAllBtn").style.display = state.completedImages.length > 0 ? "" : "none";
+}
+
+function failCard(index, message, kind = "failed", taskId = null, promptItem = null, fixedElapsed = null) {
+  const card = $(`card-${index}`);
+  if (!card) return;
+  clearCardTimer(index);
+  const elapsed = fixedElapsed ?? (Date.now() - (state.cardStartTimes[index] || Date.now()));
+  const label = promptItemLabel(promptItem, true);
+  const taskLine = taskId ? `<div class="task-id" title="${escapeHtml(taskId)}">${escapeHtml(taskId.slice(0, 28))}...</div>` : "";
+  card.className = `img-card ${kind === "timeout" ? "timeout" : "failed"}`;
+  card.innerHTML = `
+    <div class="img-wrap">
+      <div>#${index + 1} ${escapeHtml(message)}</div>
+      ${taskLine}
+    </div>
+    <div class="card-meta">
+      <span class="idx">#${index + 1}</span>
+      <span>${fmtDuration(elapsed)}</span>
+    </div>
+    ${label ? `<div class="prompt-meta" title="${escapeHtml(promptItem.prompt)}">${escapeHtml(label).slice(0, 140)}</div>` : ""}
+  `;
+  addFailedMetric();
+}
+
+function loadDownloadedUrls() {
+  try {
+    const urls = JSON.parse(localStorage.getItem(DOWNLOADED_URLS_STORAGE_KEY) || "[]");
+    return new Set(Array.isArray(urls) ? urls : []);
+  } catch (e) {
+    return new Set();
+  }
+}
+
+function saveDownloadedUrls() {
+  localStorage.setItem(DOWNLOADED_URLS_STORAGE_KEY, JSON.stringify([...state.downloadedUrls].slice(-2000)));
+}
+
+function markDownloaded(url, index, persist = true) {
+  state.downloadedUrls.add(url);
+  if (persist) saveDownloadedUrls();
+  const card = $(`card-${index}`);
+  if (card) {
+    card.classList.add("downloaded");
+    const btn = card.querySelector(".download-btn");
+    if (btn) btn.textContent = "已处理";
+  }
+  if ($("historyPanel")?.classList.contains("show")) renderHistory();
+}
+
+function filenameForImage(url, index) {
+  const ext = (url.split("?")[0].split(".").pop() || "png").toLowerCase().replace(/[^a-z0-9]/g, "") || "png";
+  return `apimart_${Date.now()}_${index + 1}.${ext}`;
+}
+
+function openImageUrlFallback(url) {
+  const opened = window.open(url, "_blank", "noopener,noreferrer");
+  if (!opened) {
+    navigator.clipboard?.writeText(url).catch(() => {});
+    log("浏览器拦截了新标签，图片 URL 已尝试复制到剪贴板");
+  }
+}
+
+async function downloadOne(url, index, options = {}) {
+  const allowOpenFallback = options.allowOpenFallback !== false;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const blob = await res.blob();
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filenameForImage(url, index);
+    a.click();
+    URL.revokeObjectURL(a.href);
+    markDownloaded(url, index);
+  } catch (e) {
+    if (allowOpenFallback) {
+      openImageUrlFallback(url);
+      markDownloaded(url, index);
+      log(`图片 #${index + 1} 的服务器不允许网页强制下载，已在新标签打开直链并标记为已处理`);
+    } else {
+      markDownloaded(url, index);
+      log(`图片 #${index + 1} 的服务器不允许网页强制下载，已标记为已处理`);
+    }
+  }
+}
+
+function loadSavedJob() {
+  try {
+    return JSON.parse(localStorage.getItem(JOB_STORAGE_KEY) || "null");
+  } catch (e) {
+    return null;
+  }
+}
+
+function loadHistory() {
+  try {
+    const jobs = JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY) || "[]");
+    return Array.isArray(jobs) ? jobs : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function sortHistoryJobs(jobs) {
+  return [...jobs].sort((a, b) => (b.startedAt || 0) - (a.startedAt || 0));
+}
+
+function saveHistory(jobs) {
+  localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(sortHistoryJobs(jobs).map(sanitizeJobForStorage).slice(0, MAX_HISTORY_JOBS)));
+  renderHistory();
+}
+
+function sanitizePromptItemForStorage(item) {
+  const referenceImages = sanitizeReferenceImagesForStorage(item.referenceImages || []);
+  return {
+    ...item,
+    referenceCount: item.referenceCount || item.referenceUrls?.length || item.referenceImages?.length || 0,
+    referenceImages: referenceImages.filter(ref => ref.url),
+    referenceUrls: referenceImages.filter(ref => ref.url).map(ref => ref.url),
+  };
+}
+
+function sanitizeJobForStorage(job) {
+  if (!job) return job;
+  return {
+    ...job,
+    promptGroups: (job.promptGroups || []).map(group => {
+      const referenceImages = sanitizeReferenceImagesForStorage(group.referenceImages || []);
+      return {
+        ...group,
+        referenceCount: group.referenceCount || group.referenceUrls?.length || group.referenceImages?.length || 0,
+        referenceImages: referenceImages.filter(ref => ref.url),
+        referenceUrls: referenceImages.filter(ref => ref.url).map(ref => ref.url),
+      };
+    }),
+    promptItems: (job.promptItems || []).map(sanitizePromptItemForStorage),
+  };
+}
+
+function upsertHistoryJob(job) {
+  if (!job?.id) return;
+  const storedJob = sanitizeJobForStorage(job);
+  const jobs = loadHistory().filter(item => item.id !== job.id);
+  jobs.unshift(storedJob);
+  saveHistory(jobs);
+}
+
+function removeHistoryJob(jobId) {
+  deleteHistoryJobs([jobId], "删除这条历史记录？");
+}
+
+function saveJob(job) {
+  localStorage.setItem(JOB_STORAGE_KEY, JSON.stringify(sanitizeJobForStorage(job)));
+  upsertHistoryJob(job);
+  updateResumeButton();
+}
+
+function clearSavedJob() {
+  localStorage.removeItem(JOB_STORAGE_KEY);
+  updateResumeButton();
+}
+
+function hasPendingTasks(job) {
+  if (!job?.taskIds?.length) return false;
+  const done = new Set([...Object.keys(job.completed || {}), ...Object.keys(job.failed || {})]);
+  return job.taskIds.some(taskId => !done.has(taskId));
+}
+
+function updateResumeButton() {
+  const job = loadSavedJob();
+  const btn = $("resumeBtn");
+  if (!job?.taskIds?.length) {
+    btn.style.display = "none";
+    updateResultQueryButton();
+    return;
+  }
+  btn.style.display = "";
+  btn.textContent = hasPendingTasks(job) ? "继续上次" : "查看上次";
+  updateResultQueryButton();
+}
+
+function getResultQueryableJob() {
+  const activeJob = state.activeHistoryJobId
+    ? loadHistory().find(job => job.id === state.activeHistoryJobId)
+    : null;
+  if (activeJob && hasPendingTasks(activeJob)) return activeJob;
+  const savedJob = loadSavedJob();
+  return savedJob && hasPendingTasks(savedJob) ? savedJob : null;
+}
+
+function updateResultQueryButton() {
+  const btn = $("resultQueryBtn");
+  if (!btn) return;
+  const job = getResultQueryableJob();
+  const visible = !!job && state.metrics.state === "待查询";
+  btn.style.display = visible ? "" : "none";
+  btn.disabled = !!state.activePoll || !!$("runBtn")?.disabled;
+}
+
+function fmtTime(ts) {
+  if (!ts) return "";
+  const d = new Date(ts);
+  const pad = n => String(n).padStart(2, "0");
+  return `${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+function getJobCounts(job) {
+  const total = job?.taskIds?.length || job?.count || 0;
+  const completed = Object.keys(job?.completed || {}).length;
+  const failed = Object.keys(job?.failed || {}).length;
+  const timeout = Object.keys(job?.timeouts || {}).length;
+  const queryable = Math.max(0, total - completed - failed);
+  const pending = Math.max(0, queryable - timeout);
+  return { total, completed, failed, timeout, pending, queryable };
+}
+
+function getJobDownloadStats(job) {
+  const completed = Object.values(job?.completed || {});
+  const downloaded = completed.filter(info => info?.url && state.downloadedUrls.has(info.url)).length;
+  return {
+    success: completed.length,
+    downloaded,
+    undownloaded: Math.max(0, completed.length - downloaded),
+  };
+}
+
+function getHistorySummary(job) {
+  const counts = getJobCounts(job);
+  const downloads = getJobDownloadStats(job);
+  const hasOpenTasks = counts.pending > 0 || counts.timeout > 0;
+  const pureFailed = counts.total > 0 && counts.completed === 0 && counts.failed > 0 && !hasOpenTasks;
+  const allSuccessDownloaded = downloads.success > 0 && downloads.undownloaded === 0 && !hasOpenTasks;
+  return {
+    ...counts,
+    ...downloads,
+    hasOpenTasks,
+    cleanable: pureFailed || allSuccessDownloaded,
+    pureFailed,
+    allSuccessDownloaded,
+  };
+}
+
+function historyMatchesFilter(job, filter) {
+  const summary = getHistorySummary(job);
+  if (filter === "cleanable") return summary.cleanable;
+  if (filter === "undownloaded") return summary.undownloaded > 0;
+  if (filter === "timeout") return summary.pending > 0 || summary.timeout > 0;
+  if (filter === "failed") return summary.failed > 0;
+  return true;
+}
+
+function getVisibleHistoryJobs() {
+  return sortHistoryJobs(loadHistory()).filter(job => historyMatchesFilter(job, state.historyFilter));
+}
+
+function getSelectedHistoryIds() {
+  return [...document.querySelectorAll("[data-history-select]:checked")].map(input => input.value);
+}
+
+function updateUndoHistoryButton() {
+  const btn = $("historyUndoDeleteBtn");
+  if (btn) btn.style.display = state.lastDeletedHistory?.jobs?.length ? "" : "none";
+}
+
+function deleteHistoryJobs(jobIds, message = null) {
+  const ids = new Set(jobIds.filter(Boolean));
+  if (!ids.size) {
+    log("没有可删除的历史记录");
+    return;
+  }
+  const jobs = loadHistory();
+  const deleted = jobs.filter(job => ids.has(job.id));
+  if (!deleted.length) {
+    renderHistory();
+    return;
+  }
+  const confirmText = message || `删除 ${deleted.length} 条历史记录？此操作只删除本地历史，不会删除已经下载到电脑的图片。`;
+  if (!confirm(confirmText)) return;
+  state.lastDeletedHistory = { jobs: deleted, at: Date.now() };
+  saveHistory(jobs.filter(job => !ids.has(job.id)));
+  const savedJob = loadSavedJob();
+  if (savedJob?.id && ids.has(savedJob.id)) clearSavedJob();
+  updateUndoHistoryButton();
+  log(`已删除 ${deleted.length} 条历史记录，可在历史窗口撤销一次`);
+}
+
+function restoreLastDeletedHistory() {
+  const deleted = state.lastDeletedHistory?.jobs || [];
+  if (!deleted.length) return;
+  const existing = loadHistory().filter(job => !deleted.some(item => item.id === job.id));
+  const restored = [...deleted, ...existing]
+    .sort((a, b) => (b.startedAt || 0) - (a.startedAt || 0))
+    .slice(0, MAX_HISTORY_JOBS);
+  state.lastDeletedHistory = null;
+  saveHistory(restored);
+  updateUndoHistoryButton();
+  log(`已撤销删除，恢复 ${deleted.length} 条历史记录`);
+}
+
+function syncMetricsFromJob(job, stateText = null) {
+  const counts = getJobCounts(job);
+  setMetrics({
+    total: counts.total,
+    done: counts.completed,
+    failed: counts.failed + counts.timeout,
+    state: stateText || (counts.pending || counts.timeout ? "待查询" : "完成"),
+  });
+}
+
+function getJobPromptSummary(job) {
+  if (Array.isArray(job?.promptGroups) && job.promptGroups.length) {
+    return job.promptGroups.map((g, index) => {
+      const refCount = g.referenceCount || g.referenceUrls?.length || g.referenceImages?.length || 0;
+      const refs = refCount ? ` ref${refCount}` : "";
+      return `G${index + 1}×${g.count} ${g.size || ""} ${g.resolution || ""}${refs}: ${g.prompt}`;
+    }).join(" / ");
+  }
+  return job?.prompt || "";
+}
+
+function renderHistory() {
+  const jobs = sortHistoryJobs(loadHistory());
+  const list = $("historyList");
+  const stats = $("historyStats");
+  if (!list) return;
+  const cleanable = jobs.filter(job => getHistorySummary(job).cleanable).length;
+  const undownloaded = jobs.filter(job => getHistorySummary(job).undownloaded > 0).length;
+  const openTasks = jobs.filter(job => {
+    const summary = getHistorySummary(job);
+    return summary.pending > 0 || summary.timeout > 0;
+  }).length;
+  const failed = jobs.filter(job => getHistorySummary(job).failed > 0).length;
+  if (stats) {
+    stats.innerHTML = `
+      <span class="history-stat">全部 ${jobs.length}</span>
+      <span class="history-stat">可清理 ${cleanable}</span>
+      <span class="history-stat">未处理 ${undownloaded}</span>
+      <span class="history-stat">待查/超时 ${openTasks}</span>
+      <span class="history-stat">含失败 ${failed}</span>
+    `;
+  }
+  document.querySelectorAll("[data-history-filter]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.historyFilter === state.historyFilter);
+  });
+  if ($("historySelectVisibleBtn")) $("historySelectVisibleBtn").textContent = "全选当前";
+  updateUndoHistoryButton();
+  if (jobs.length === 0) {
+    list.innerHTML = '<div class="history-empty">暂无生成历史</div>';
+    return;
+  }
+  const visibleJobs = getVisibleHistoryJobs();
+  if (visibleJobs.length === 0) {
+    list.innerHTML = '<div class="history-empty">当前筛选下没有历史记录</div>';
+    return;
+  }
+  list.innerHTML = visibleJobs.map(job => {
+    const counts = getHistorySummary(job);
+    const prompt = escapeHtml(getJobPromptSummary(job));
+    const status = `完成 ${counts.completed}/${counts.total}` + (counts.pending ? ` · 待查 ${counts.pending}` : "") + (counts.timeout ? ` · 超时待查 ${counts.timeout}` : "") + (counts.failed ? ` · 失败 ${counts.failed}` : "");
+    const tags = [
+      counts.cleanable ? '<span class="history-tag cleanable">可清理</span>' : "",
+      counts.undownloaded ? `<span class="history-tag undownloaded">未处理 ${counts.undownloaded}</span>` : "",
+      counts.downloaded ? `<span class="history-tag downloaded">已处理 ${counts.downloaded}</span>` : "",
+      counts.timeout ? `<span class="history-tag timeout">超时 ${counts.timeout}</span>` : "",
+      counts.pending ? `<span class="history-tag timeout">待查 ${counts.pending}</span>` : "",
+      counts.failed ? `<span class="history-tag failed">失败 ${counts.failed}</span>` : "",
+    ].filter(Boolean).join("");
+    return `
+      <div class="history-item${job.id === state.activeHistoryJobId ? " selected" : ""}" data-job-id="${escapeHtml(job.id)}">
+        <label class="history-check" title="选择这条历史">
+          <input type="checkbox" data-history-select value="${escapeHtml(job.id)}">
+        </label>
+        <div class="history-main">
+          <div class="history-title">${fmtTime(job.startedAt)} · ${escapeHtml(job.model || "image")} · ${escapeHtml(status)}</div>
+          <div class="history-prompt" title="${prompt}">${prompt || "无 prompt"}</div>
+          <div class="history-tags">${tags || '<span class="history-tag">无状态</span>'}</div>
+        </div>
+        <div class="history-actions">
+          <button class="btn btn-secondary btn-small" type="button" data-action="view">查看</button>
+          <button class="btn btn-secondary btn-small" type="button" data-action="query">查询</button>
+          <button class="btn btn-secondary btn-small btn-danger" type="button" data-action="delete">删除</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderSavedJob(job, options = {}) {
+  const count = job.count || job.taskIds?.length || 0;
+  const startTimes = {};
+  const doneIndexes = new Set([
+    ...Object.values(job.completed || {}).map(info => info.index),
+    ...Object.values(job.failed || {}).map(info => info.index),
+  ]);
+  for (let index = 0; index < count; index++) {
+    startTimes[index] = options.paused && !doneIndexes.has(index) ? Date.now() : (job.startedAt || Date.now());
+  }
+  resetGallery(count, startTimes, job.promptItems || null, options);
+
+  for (const [taskId, info] of Object.entries(job.completed || {})) {
+    fillCard(info.index, info.url, taskId, info.elapsed, job.promptItems?.[info.index] || null);
+  }
+  for (const [taskId, info] of Object.entries(job.failed || {})) {
+    failCard(info.index, info.message || "任务未成功", info.status === "timeout" ? "timeout" : "failed", taskId, job.promptItems?.[info.index] || null);
+  }
+  for (const [taskId, info] of Object.entries(job.timeouts || {})) {
+    if ((job.completed || {})[taskId] || (job.failed || {})[taskId]) continue;
+    failCard(info.index, info.message || "查询超时(任务可能仍在生成中)", "timeout", taskId, job.promptItems?.[info.index] || null, info.elapsed);
+  }
+  syncMetricsFromJob(job);
+}
+
+async function resumeJob(job, key) {
+  if (!job?.taskIds?.length) {
+    log("没有可恢复的任务");
+    return;
+  }
+  if (!key) {
+    alert("请先填 API Key，再继续上次");
+    return;
+  }
+  if (state.activePoll) {
+    log("已有查询在进行中");
+    return state.activePoll;
+  }
+
+  const runId = ++state.activeRunId;
+  localStorage.setItem("apimart_key", key);
+  state.activeHistoryJobId = job.id || state.activeHistoryJobId;
+  renderSavedJob(job);
+  renderHistory();
+
+  const pendingIds = job.taskIds.filter(taskId => !(job.completed || {})[taskId] && !(job.failed || {})[taskId]);
+  if (pendingIds.length === 0) {
+    log("上次任务已经没有待查询项");
+    setMetrics({ state: "完成" });
+    return;
+  }
+
+  $("runBtn").disabled = true;
+  $("resumeBtn").disabled = true;
+  $("balanceSpent").textContent = "查询中";
+  setMetrics({ state: "查询中" });
+  const balanceBefore = await refreshBalance(key, true);
+  log(`继续查询 ${pendingIds.length} 个未完成任务 ...`);
+
+  state.activePoll = pollBatch(pendingIds, key, (taskId, item) => {
+    if (runId !== state.activeRunId) return;
+    const index = job.taskIdToIndex?.[taskId];
+    if (index == null) return;
+    const promptItem = job.promptItems?.[index] || null;
+    handleTaskResult(job, taskId, item, index, promptItem);
+    saveJob(job);
+    syncMetricsFromJob(job, "查询中");
+  }).finally(() => {
+    if (runId !== state.activeRunId) return;
+    state.activePoll = null;
+    stopGalleryTimer();
+    $("runBtn").disabled = false;
+    $("resumeBtn").disabled = false;
+    refreshBalance(key, true).then(balanceAfter => {
+      const diff = balanceDiff(balanceBefore, balanceAfter);
+      if (diff != null) renderBalance(balanceAfter, diff);
+    });
+    saveJob(job);
+    syncMetricsFromJob(job);
+  });
+
+  return state.activePoll;
+}
+
+function balanceDiff(before, after) {
+  if (!before || !after || before.unlimited_quota || after.unlimited_quota) return null;
+  const a = Number(before.remain_balance);
+  const b = Number(after.remain_balance);
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return null;
+  return Math.max(0, a - b);
+}
+
+function extractAllUrls(obj) {
+  const urls = [];
+  const isImageUrl = value => typeof value === "string"
+    && /^https?:\/\//.test(value)
+    && /\.(png|jpg|jpeg|webp|gif|bmp)(\?|$)/i.test(value.split("?")[0] + (value.includes("?") ? "?" : ""));
+  const isLikelyUrl = value => typeof value === "string"
+    && /^https?:\/\//.test(value)
+    && (isImageUrl(value) || /apimart\.ai|cdn|upload|image|r2|s3|oss/.test(value));
+
+  function walk(node) {
+    if (node == null) return;
+    if (typeof node === "string") {
+      if (isLikelyUrl(node)) urls.push(node);
+      return;
+    }
+    if (Array.isArray(node)) {
+      node.forEach(walk);
+      return;
+    }
+    if (typeof node === "object") {
+      Object.keys(node).forEach(key => walk(node[key]));
+    }
+  }
+
+  walk(obj);
+  return [...new Set(urls)];
+}
+
+async function runConcurrent(tasks, concurrency) {
+  const results = new Array(tasks.length);
+  let index = 0;
+  const workerCount = Math.min(Math.max(concurrency, 1), tasks.length);
+  const workers = Array(workerCount).fill(0).map(async () => {
+    while (index < tasks.length) {
+      const current = index++;
+      try {
+        results[current] = { ok: true, value: await tasks[current]() };
+      } catch (e) {
+        results[current] = { ok: false, error: e };
+      }
+    }
+  });
+  await Promise.all(workers);
+  return results;
+}
+
+function buildBasePayload() {
+  const payload = {
+    model: state.currentModel,
+    n: 1,
+    size: panelInput(".size-input")?.value || "16:9",
+    resolution: panelInput(".resolution-input")?.value || "2k",
+  };
+  if (state.currentModel === "gpt-image-2") {
+    payload.official_fallback = false;
+  } else {
+    payload.quality = panelInput(".quality-input")?.value || "auto";
+    payload.background = panelInput(".background-input")?.value || "auto";
+    payload.output_format = panelInput(".format-input")?.value || "png";
+    payload.moderation = panelInput(".moderation-input")?.value || "auto";
+  }
+  return payload;
+}
+
+function buildTaskPayload(basePayload, item) {
+  const payload = {
+    ...basePayload,
+    prompt: item.prompt,
+    size: item.size || basePayload.size,
+    resolution: item.resolution || basePayload.resolution,
+  };
+  if (item.referenceUrls?.length) payload.image_urls = item.referenceUrls;
+  return payload;
+}
+
+function handleTaskResult(job, taskId, item, index, promptItem) {
+  const status = item.status;
+  if (status === "completed") {
+    const urls = extractAllUrls(item);
+    if (urls.length > 0) {
+      const elapsed = taskElapsedMs(item, Date.now() - (state.cardStartTimes[index] || Date.now()));
+      fillCard(index, urls[0], taskId, elapsed, promptItem);
+      job.completed = job.completed || {};
+      job.completed[taskId] = { index, url: urls[0], elapsed, completedAt: Date.now(), cost: taskCostOf(item) };
+      if (job.timeouts) delete job.timeouts[taskId];
+      log(`  [${index + 1}] 完成: ${urls[0]}`);
+      return;
+    }
+    failCard(index, "完成但未拿到图片URL", "failed", taskId, promptItem);
+    job.failed = job.failed || {};
+    job.failed[taskId] = { index, status: "failed", message: "完成但未拿到图片URL" };
+    if (job.timeouts) delete job.timeouts[taskId];
+    log(`  [${index + 1}] 完成但无 URL`);
+    return;
+  }
+
+  if (status === "timeout") {
+    const elapsed = Date.now() - (state.cardStartTimes[index] || Date.now());
+    failCard(index, "查询超时(任务可能仍在生成中)", "timeout", taskId, promptItem, elapsed);
+    job.timeouts = job.timeouts || {};
+    job.timeouts[taskId] = { index, status: "timeout", message: "查询超时(任务可能仍在生成中)", elapsed, checkedAt: Date.now() };
+    log(`  [${index + 1}] 这次查询仍未完成，下次可继续查: ${taskId}`);
+    return;
+  }
+
+  const errMsg = item.error?.message || item.message || item.error || (status ? `未知状态: ${status}` : "任务失败");
+  failCard(index, status === "failed" ? `失败: ${errMsg}` : errMsg, "failed", taskId, promptItem);
+  job.failed = job.failed || {};
+  job.failed[taskId] = { index, status: status || "failed", message: status === "failed" ? `失败: ${errMsg}` : errMsg };
+  if (job.timeouts) delete job.timeouts[taskId];
+  log(`  [${index + 1}] ${status || "failed"} - ${errMsg}`);
+}
+
+async function runGeneration() {
+  if (state.activePoll) {
+    log("已有查询在进行中");
+    return;
+  }
+
+  const runId = ++state.activeRunId;
+  const key = $("apiKey").value.trim();
+  const concurrency = clampNumber(panelInput(".concurrency-input")?.value, 1, 10, 4);
+  const basePayload = buildBasePayload();
+
+  if (!key) {
+    alert("请填 API Key");
+    return;
+  }
+
+  let promptGroups = [];
+  try {
+    promptGroups = getPromptGroups(true);
+  } catch (e) {
+    alert(e.message);
+    return;
+  }
+  if (promptGroups.length === 0) {
+    alert("请填 prompt");
+    return;
+  }
+
+  const promptItems = expandPromptGroups(promptGroups);
+  const count = promptItems.length;
+  if (count < 1) {
+    alert("总张数得大于 0");
+    return;
+  }
+
+  const plannedCost = promptItems.reduce((sum, item) => sum + getUnitPriceFor(item.resolution || basePayload.resolution), 0);
+  localStorage.setItem("apimart_key", key);
+  $("runBtn").disabled = true;
+  $("resumeBtn").disabled = true;
+  $("balanceSpent").textContent = "生成中";
+  clearLog();
+  resetGallery(count, null, promptItems);
+
+  const overallStart = Date.now();
+  const balanceBefore = await refreshBalance(key, true);
+
+  try {
+    log(`模型: ${state.currentModel}`);
+    log(`模式: 提示词窗口 ${promptGroups.length} 组`);
+    log(`参数: ${JSON.stringify({ ...basePayload, prompt: `${promptItems[0]?.prompt.slice(0, 30)}...`, image_urls: promptItems[0]?.referenceUrls?.length ? `${promptItems[0].referenceUrls.length} 张参考图` : undefined })}`);
+    if (state.promptMode === "multi") {
+      promptGroups.forEach((group, index) => {
+        log(`  窗口 ${index + 1}: ${group.count} 张 · ${group.size} · ${group.resolution} · 参考图 ${group.referenceUrls?.length || 0} · ${formatCost(group.count * getUnitPriceFor(group.resolution))} · ${group.prompt.slice(0, 24)}...`);
+      });
+    }
+    log(`预计成本: ${count} 张合计 ${formatCost(plannedCost)} (RMB 按 ${USD_CNY_RATE} 汇率估算)`);
+    log(`提交 ${count} 个任务 (并发 ${concurrency}) ...`);
+
+    const submitTasks = promptItems.map(item => () => submitTask(buildTaskPayload(basePayload, item), key));
+    const submitResults = await runConcurrent(submitTasks, concurrency);
+    if (runId !== state.activeRunId) return;
+
+    const taskIdToIndex = {};
+    const validIds = [];
+    submitResults.forEach((result, index) => {
+      if (result.ok && result.value) {
+        taskIdToIndex[result.value] = index;
+        validIds.push(result.value);
+        log(`  [${index + 1}] 提交成功: ${result.value}`);
+      } else {
+        failCard(index, `提交失败: ${result.error?.message || "未知"}`, "failed", null, promptItems[index] || null);
+        log(`  [${index + 1}] 提交失败: ${result.error?.message || "未知"}`);
+      }
+    });
+
+    if (validIds.length === 0) {
+      log("没有任务提交成功，结束");
+      setMetrics({ state: "失败" });
+      return;
+    }
+
+    const activeJob = {
+      id: `job_${Date.now()}`,
+      startedAt: overallStart,
+      model: state.currentModel,
+      prompt: promptGroups[0]?.prompt || "",
+      promptMode: state.promptMode,
+      promptGroups,
+      promptItems,
+      count,
+      payload: basePayload,
+      taskIds: validIds,
+      taskIdToIndex,
+      completed: {},
+      failed: {},
+      timeouts: {},
+    };
+    saveJob(activeJob);
+
+    log(`\n轮询 ${validIds.length} 个任务 ...`);
+    state.activePoll = pollBatch(validIds, key, (taskId, item) => {
+      if (runId !== state.activeRunId) return;
+      const index = taskIdToIndex[taskId];
+      handleTaskResult(activeJob, taskId, item, index, promptItems[index] || null);
+      saveJob(activeJob);
+    });
+    await state.activePoll;
+    if (runId !== state.activeRunId) return;
+    state.activePoll = null;
+    stopGalleryTimer();
+
+    const balanceAfter = await refreshBalance(key, true);
+    const diff = balanceDiff(balanceBefore, balanceAfter);
+    const apiCost = Object.values(activeJob.completed || {})
+      .map(info => Number(info.cost))
+      .filter(cost => Number.isFinite(cost))
+      .reduce((sum, cost) => sum + cost, 0);
+    const localCost = state.completedImages.reduce((sum, img) => {
+      const item = promptItems[img.index] || {};
+      return sum + getUnitPriceFor(item.resolution || basePayload.resolution);
+    }, 0);
+    const chargedCost = diff ?? (apiCost > 0 ? apiCost : localCost);
+    renderBalance(balanceAfter || state.lastBalance, chargedCost);
+    renderRunSummary(count, overallStart, activeJob, chargedCost, balanceAfter);
+    setMetrics({ state: hasPendingTasks(activeJob) ? "待查询" : "完成" });
+  } catch (e) {
+    if (runId === state.activeRunId) {
+      log(`错误: ${e.message}`);
+      setMetrics({ state: "错误" });
+    }
+  } finally {
+    if (runId === state.activeRunId) {
+      state.activePoll = null;
+      $("runBtn").disabled = false;
+      $("resumeBtn").disabled = false;
+    }
+  }
+}
+
+function renderRunSummary(count, startedAt, job, chargedCost, balanceAfter) {
+  const totalElapsed = Date.now() - startedAt;
+  const successCount = state.completedImages.length;
+  const failedCount = count - successCount;
+  const times = state.completedImages.map(img => img.elapsed).filter(value => value != null);
+  let text = "\n========== 总结 ==========";
+  text += `\n总耗时: ${fmtDuration(totalElapsed)}`;
+  text += `\n成功: ${successCount}/${count}`;
+  if (failedCount > 0) text += ` · 未成功: ${failedCount}`;
+  text += `\n本次扣款: ${balanceToRmbText(chargedCost)}`;
+  if (balanceAfter && !balanceAfter.unlimited_quota) text += `\n当前余额: ${balanceToRmbText(balanceAfter.remain_balance)}`;
+  if (times.length > 0) {
+    const min = Math.min(...times);
+    const max = Math.max(...times);
+    const avg = times.reduce((sum, value) => sum + value, 0) / times.length;
+    text += `\n成功单张耗时: 最快 ${fmtDuration(min)} / 最慢 ${fmtDuration(max)} / 平均 ${fmtDuration(avg)}`;
+  }
+  log(text);
+}
+
+function clearAll() {
+  state.activeRunId++;
+  state.activePoll = null;
+  state.activeHistoryJobId = null;
+  stopGalleryTimer();
+  clearSavedJob();
+  $("runBtn").disabled = false;
+  $("resumeBtn").disabled = false;
+  $("gallery").innerHTML = '<div class="gallery-empty">还没有图片，填好 prompt 点生成吧</div>';
+  state.completedImages = [];
+  $("downloadAllBtn").style.display = "none";
+  clearLog();
+  setMetrics({ total: 0, done: 0, failed: 0, state: "待命" });
+  renderHistory();
+}
+
+function bindActions() {
+  $("runBtn").addEventListener("click", runGeneration);
+  $("resumeBtn").addEventListener("click", async () => {
+    clearLog();
+    await resumeJob(loadSavedJob(), $("apiKey").value.trim());
+  });
+  $("historyBtn").addEventListener("click", () => {
+    $("historyPanel").classList.toggle("show");
+    renderHistory();
+  });
+  $("readmeBtn").addEventListener("click", () => {
+    $("readmePanel").classList.add("show");
+  });
+  $("closeHistoryBtn").addEventListener("click", () => {
+    $("historyPanel").classList.remove("show");
+  });
+  $("closeReadmeBtn").addEventListener("click", () => {
+    $("readmePanel").classList.remove("show");
+  });
+  $("historyPanel").addEventListener("click", e => {
+    if (e.target === $("historyPanel")) $("historyPanel").classList.remove("show");
+  });
+  $("historyFilters").addEventListener("click", e => {
+    const btn = e.target.closest("[data-history-filter]");
+    if (!btn) return;
+    state.historyFilter = btn.dataset.historyFilter || "all";
+    renderHistory();
+  });
+  $("historySelectVisibleBtn").addEventListener("click", () => {
+    const checks = [...document.querySelectorAll("[data-history-select]")];
+    if (!checks.length) return;
+    const shouldCheck = checks.some(input => !input.checked);
+    checks.forEach(input => { input.checked = shouldCheck; });
+    $("historySelectVisibleBtn").textContent = shouldCheck ? "取消选择" : "全选当前";
+  });
+  $("historyDeleteSelectedBtn").addEventListener("click", () => {
+    deleteHistoryJobs(getSelectedHistoryIds());
+    $("historySelectVisibleBtn").textContent = "全选当前";
+  });
+  $("historyDeleteCleanableBtn").addEventListener("click", () => {
+    const ids = loadHistory()
+      .filter(job => getHistorySummary(job).cleanable)
+      .map(job => job.id);
+    deleteHistoryJobs(ids, `删除 ${ids.length} 条可清理历史？可清理包括：纯失败任务，或所有成功图片都已处理且没有待查/超时的任务。`);
+    $("historySelectVisibleBtn").textContent = "全选当前";
+  });
+  $("historyUndoDeleteBtn").addEventListener("click", restoreLastDeletedHistory);
+  $("historyQueryTimeoutBtn").addEventListener("click", async () => {
+    const key = $("apiKey").value.trim();
+    if (!key) {
+      alert("请先填 API Key，再查询待查/超时任务");
+      return;
+    }
+    const jobs = loadHistory().filter(job => {
+      const summary = getHistorySummary(job);
+      return summary.pending > 0 || summary.timeout > 0;
+    });
+    if (!jobs.length) {
+      log("没有待查/超时的历史任务");
+      return;
+    }
+    if (!confirm(`将依次查询 ${jobs.length} 条待查/超时历史任务，可能耗时较久。继续？`)) return;
+    for (const job of jobs) {
+      await resumeJob(job, key);
+    }
+  });
+  $("readmePanel").addEventListener("click", e => {
+    if (e.target === $("readmePanel")) $("readmePanel").classList.remove("show");
+  });
+  $("balanceBtn").addEventListener("click", async () => {
+    await refreshBalance($("apiKey").value.trim());
+  });
+  $("clearBtn").addEventListener("click", clearAll);
+  document.addEventListener("click", e => {
+    if (e.target.matches("[data-reference-file]")) return;
+    const panel = e.target.closest(".reference-panel");
+    if (panel) {
+      const scopeEl = panel.querySelector("[data-reference-drop]");
+      if (scopeEl) setActiveReferenceTarget(scopeEl.dataset.referenceScope, scopeEl.dataset.groupId || null);
+    }
+    const drop = e.target.closest("[data-reference-drop]");
+    if (drop) {
+      drop.querySelector("[data-reference-file]")?.click();
+      return;
+    }
+    const removeBtn = e.target.closest("[data-reference-remove]");
+    if (removeBtn) {
+      const scopeEl = removeBtn.closest(".reference-panel")?.querySelector("[data-reference-drop]");
+      removeReferenceImage(scopeEl?.dataset.referenceScope, scopeEl?.dataset.groupId || null, removeBtn.dataset.referenceRemove);
+    }
+  });
+  document.addEventListener("change", e => {
+    const input = e.target.closest("[data-reference-file]");
+    if (!input) return;
+    addReferenceFiles(input.dataset.referenceScope, input.dataset.groupId || null, input.files || []);
+    input.value = "";
+  });
+  document.addEventListener("dragover", e => {
+    const drop = e.target.closest("[data-reference-drop]");
+    if (!drop) return;
+    e.preventDefault();
+    setActiveReferenceTarget(drop.dataset.referenceScope, drop.dataset.groupId || null);
+    drop.classList.add("drag-over");
+  });
+  document.addEventListener("dragleave", e => {
+    e.target.closest("[data-reference-drop]")?.classList.remove("drag-over");
+  });
+  document.addEventListener("drop", e => {
+    const drop = e.target.closest("[data-reference-drop]");
+    if (!drop) return;
+    e.preventDefault();
+    drop.classList.remove("drag-over");
+    setActiveReferenceTarget(drop.dataset.referenceScope, drop.dataset.groupId || null);
+    addReferenceFiles(drop.dataset.referenceScope, drop.dataset.groupId || null, e.dataTransfer?.files || []);
+  });
+  document.addEventListener("paste", e => {
+    const files = [...(e.clipboardData?.items || [])]
+      .filter(item => item.kind === "file" && /^image\//i.test(item.type))
+      .map(item => item.getAsFile())
+      .filter(Boolean);
+    if (!files.length) return;
+    const target = getDefaultReferenceTarget();
+    setActiveReferenceTarget(target.scope, target.groupId || null);
+    addReferenceFiles(target.scope, target.groupId || null, files);
+    e.preventDefault();
+  });
+  $("resultQueryBtn").addEventListener("click", async () => {
+    const job = getResultQueryableJob();
+    if (!job) {
+      log("没有待查询的任务");
+      updateResultQueryButton();
+      return;
+    }
+    clearLog();
+    state.activeHistoryJobId = job.id || state.activeHistoryJobId;
+    renderHistory();
+    await resumeJob(job, $("apiKey").value.trim());
+  });
+  $("downloadAllBtn").addEventListener("click", async () => {
+    const todo = state.completedImages.filter(item => !state.downloadedUrls.has(item.url));
+    if (todo.length === 0) {
+      log("所有图都已处理过了");
+      return;
+    }
+    log(`处理 ${todo.length} 张未处理的图 (跳过 ${state.completedImages.length - todo.length} 张已处理)`);
+    for (const { url, index } of todo) {
+      await downloadOne(url, index, { allowOpenFallback: false });
+      await new Promise(resolve => setTimeout(resolve, 200));
+    }
+  });
+  $("historyList").addEventListener("click", async e => {
+    const btn = e.target.closest("button[data-action]");
+    if (!btn) return;
+    const item = btn.closest(".history-item");
+    const job = loadHistory().find(entry => entry.id === item?.dataset.jobId);
+    if (!job) return;
+    if (btn.dataset.action === "view") {
+      clearLog();
+      state.activeHistoryJobId = job.id;
+      renderSavedJob(job, { paused: true });
+      renderHistory();
+      log(`已打开历史任务: ${job.id}`);
+      $("historyPanel").classList.remove("show");
+      document.querySelector(".results-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    if (btn.dataset.action === "query") {
+      clearLog();
+      state.activeHistoryJobId = job.id;
+      renderHistory();
+      await resumeJob(job, $("apiKey").value.trim());
+      return;
+    }
+    if (btn.dataset.action === "delete") removeHistoryJob(job.id);
+  });
+  $("copyPromptBtn").addEventListener("click", e => {
+    e.stopPropagation();
+    copyModalPrompt();
+  });
+  $("modalImg").addEventListener("click", e => e.stopPropagation());
+  document.querySelector(".modal-info").addEventListener("click", e => e.stopPropagation());
+  $("modal").addEventListener("click", () => $("modal").classList.remove("show"));
+  window.addEventListener("pageshow", () => {
+    updateResumeButton();
+    renderHistory();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) {
+      updateResumeButton();
+      renderHistory();
+    }
+  });
+}
+
+function init() {
+  populateSelects();
+  initApiKey();
+  initPromptGroups();
+  initModelControls();
+  setPromptMode(state.promptMode);
+  bindActions();
+  updateResumeButton();
+  renderHistory();
+  setMetrics();
+}
+
+init();
+</script>
+</body>
+</html>
